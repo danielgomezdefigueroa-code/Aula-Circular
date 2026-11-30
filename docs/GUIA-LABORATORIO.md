@@ -2,7 +2,7 @@
 
 ## Qué hace y dónde está cada parte
 
-El navegador carga `public/index.html`, que redirige a `public/html/index.html`. La portada y las páginas de área consultan las APIs de catálogo; las páginas de producto viven en `public/html/` y cargan módulos de `public/mjs/`. La demo de la API vive en `public/laboratorio/index.html` y `public/laboratorio/catalogo.mjs`: solicita `/api/recursos-demo`. `src/app.mjs` es la única entrada: arranca Express, configura sesiones, CSRF y estáticos, y monta los routers de `src/`. Los módulos de catálogo y la demo consultan PostgreSQL mediante `pg` y devuelven JSON. El cliente crea las tarjetas con ese resultado.
+El navegador carga `public/html/index.html` al entrar en `http://127.0.0.1:3000/`. La portada y las páginas de área consultan las APIs de catálogo; las páginas de producto viven en `public/html/` y cargan módulos de `public/mjs/`. La demo de la API vive en `public/laboratorio/index.html` y `public/laboratorio/catalogo.mjs`: solicita `/api/recursos-demo`. `src/app.mjs` es la única entrada: arranca Express, configura sesiones, CSRF y estáticos, y monta los routers de `src/`. Los módulos de catálogo y la demo consultan PostgreSQL mediante `pg` y devuelven JSON. El cliente crea las tarjetas con ese resultado.
 
 | Archivo | Responsabilidad |
 | --- | --- |
@@ -11,7 +11,6 @@ El navegador carga `public/index.html`, que redirige a `public/html/index.html`.
 | src/catalogo.mjs | Rutas de lectura `/api/biblioteca` y `/api/documentacion`, con búsqueda, filtros y paginación |
 | src/anuncios.mjs | Rutas y reglas de anuncios propios y publicados, con filtros en `/api/libros` |
 | src/docencia.mjs | Validación docente de cuentas |
-| public/index.html | Puerta de entrada: redirige a `html/index.html` |
 | public/html/*.html | Páginas de producto: login, inicio, áreas y Mi espacio |
 | public/mjs/shell.mjs | Sesión, menú por permisos, CSRF y cierre de sesión |
 | public/mjs/login.mjs | Acceso, registro y estados de cuenta |
@@ -133,7 +132,7 @@ Esperado: `CREATE TABLE`, `INSERT 0 4` y los datos del inventario y anuncios. El
 npm.cmd run dev
 ```
 
-Abrir http://127.0.0.1:3000 y mantener la terminal abierta. La entrada redirige a `html/index.html`; el acceso está en `http://127.0.0.1:3000/html/login.html`. `dev` vigila cambios del código; `npm.cmd run start` arranca sin vigilancia. Reiniciar manualmente si cambia .env. Ctrl+C detiene el servidor.
+Abrir http://127.0.0.1:3000 y mantener la terminal abierta. Sirve `html/index.html`; el acceso está en `http://127.0.0.1:3000/html/login.html`. `dev` vigila cambios del código; `npm.cmd run start` arranca sin vigilancia. Reiniciar manualmente si cambia .env. Ctrl+C detiene el servidor.
 
 El servidor escucha solo en 127.0.0.1: no publica la aplicación para otros ordenadores.
 
