@@ -72,11 +72,9 @@ Ejecuta `npm.cmd run migrar` con Node 24. Aplica `004_anuncios.sql` sin repetir 
 6. Para comprobar otra identidad, usa otro perfil/navegador con otro alumno validado. Su Mi espacio no debe listar el anuncio anterior. Una petición directa al ID ajeno debe recibir 404 y no cambiar datos.
 7. Antes de enviar, puedes abrir el mismo borrador en dos pestañas y pulsar Editar en ambas. Guarda un cambio en la primera. Guardar desde la segunda debe dar conflicto y conservar la versión reciente. La edición del formulario no se borra tras el error; compara tus cambios antes de recargar el detalle.
 
-Las pruebas automáticas de anuncios se están unificando en `tests/anuncios.test.mjs` para ejecutarlas junto al resto de la suite mediante `npm.cmd test`.
+Las pruebas automáticas de anuncios están en `tests/anuncios.test.mjs` y se ejecutan junto al resto de la suite mediante `npm.cmd test`.
 
 La integración debe conservar las pruebas de estados, propiedad, permisos y concurrencia con sesiones y peticiones HTTP reales, así como las pruebas de búsqueda sin acentos, filtros por curso y modalidad, paginación, parámetros inválidos, protección de datos privados y disponibilidad ante reservas activas.
 
 Las pruebas utilizan esquemas aleatorios aislados. Los estados publicado/rechazado y las operaciones empleadas en determinados casos son datos ficticios de prueba (*fixtures SQL*) para verificar las reglas de la aplicación, no pruebas de un panel de moderación terminado.
-
-La cobertura conjunta queda pendiente de verificar hasta completar la integración de los archivos de pruebas.
 No se ha generado una nueva evidencia PDF ni se ha declarado realizada la prueba manual del alumno. Para la entrega, conserva versión, entrada, esperado, observado y aportación de cada integrante, sin cookies ni contraseñas.
