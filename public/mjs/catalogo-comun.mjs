@@ -233,7 +233,7 @@ export function crearLineaEjemplar(ejemplar, identidad, mostrar, recargar) {
   return fila;
 }
 
-export function crearTarjeta(recurso) {
+export function crearTarjeta(recurso, opciones = {}) {
   const tarjeta = document.createElement('li');
   tarjeta.className = 'tarjeta';
 
@@ -288,7 +288,9 @@ export function crearTarjeta(recurso) {
     .filter(Boolean));
 
   // Disponibilidad real: la API descuenta las reservas activas por ejemplar.
-  if (recurso.seccion === 'biblioteca' && recurso.tipo === 'fisico' &&
+  // Inicio reutiliza la tarjeta sin estas funciones, que son solo de Biblioteca.
+  if (!opciones?.soloResumen &&
+      recurso.seccion === 'biblioteca' && recurso.tipo === 'fisico' &&
       Number.isInteger(recurso.total_ejemplares) &&
       Number.isInteger(recurso.ejemplares_disponibles)) {
     const total = recurso.total_ejemplares;
@@ -300,8 +302,9 @@ export function crearTarjeta(recurso) {
   }
 
   // Solo enlazar a la descarga protegida cuando la API aporta una versión autorizada.
-  if (recurso.seccion === 'documentacion' && recurso.estado === 'publicado' && recurso.modalidad === 'descarga' &&
-      Number.isSafeInteger(recurso.id) && recurso.id > 0 &&
+  // Inicio muestra el resumen; la descarga vive solo en Recursos · Documentación.
+  if (!opciones?.soloResumen &&
+      recurso.seccion === 'documentacion' && recurso.modalidad === 'descarga' &&
       Number.isSafeInteger(recurso.version_id) && recurso.version_id > 0) {
     const acciones = document.createElement('div');
     acciones.className = 'acciones-tarjeta';
@@ -333,7 +336,8 @@ export function crearTarjeta(recurso) {
 
   // Convención de T14: gestion-inventario.mjs escucha clicks sobre
   // button[data-ver-ejemplares] dentro de .area-lista.
-  if (recurso.seccion === 'biblioteca' && recurso.tipo === 'fisico' &&
+  if (!opciones?.soloResumen &&
+      recurso.seccion === 'biblioteca' && recurso.tipo === 'fisico' &&
       Number.isSafeInteger(recurso.id) && recurso.id > 0) {
     const boton = document.createElement('button');
     boton.type = 'button';
