@@ -28,6 +28,8 @@ const secciones = {
 const estados = {
   disponible: 'Disponible',
   publicado: 'Publicado',
+  retirado: 'Archivado',
+  borrador: 'Borrador',
   'no disponible': 'No disponible'
 };
 
@@ -308,7 +310,7 @@ export function crearTarjeta(recurso, opciones = {}) {
     acciones.className = 'acciones-tarjeta';
     const enlace = document.createElement('a');
     enlace.className = 'boton-sec enlace-descarga';
-    enlace.href = `/api/documentos/versiones/${recurso.version_id}/descargar`;
+    enlace.href = `/api/documentos/${recurso.id}/vigente/descargar`;
     enlace.textContent = 'Descargar PDF';
     acciones.append(enlace);
     tarjeta.append(acciones);
