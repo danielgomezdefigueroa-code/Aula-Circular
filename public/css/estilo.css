@@ -428,6 +428,7 @@ h2 { margin: 24px 0 12px; }
 .form-datos {
   display: block;
   max-width: 44rem;
+  margin-inline: auto;
   background: white;
   border: 1px solid #d0dcd4;
   border-radius: 12px;
