@@ -287,7 +287,7 @@ export function crearTarjeta(recurso, opciones = {}) {
 
   // Disponibilidad real: la API descuenta las reservas activas por ejemplar.
   // Inicio reutiliza la tarjeta sin estas funciones, que son solo de Biblioteca.
-  if (!opciones?.sinEjemplares &&
+  if (!opciones?.soloResumen &&
       recurso.seccion === 'biblioteca' && recurso.tipo === 'fisico' &&
       Number.isInteger(recurso.total_ejemplares) &&
       Number.isInteger(recurso.ejemplares_disponibles)) {
@@ -300,7 +300,9 @@ export function crearTarjeta(recurso, opciones = {}) {
   }
 
   // Solo enlazar a la descarga protegida cuando la API aporta una versión autorizada.
-  if (recurso.seccion === 'documentacion' && recurso.modalidad === 'descarga' &&
+  // Inicio muestra el resumen; la descarga vive solo en Recursos · Documentación.
+  if (!opciones?.soloResumen &&
+      recurso.seccion === 'documentacion' && recurso.modalidad === 'descarga' &&
       Number.isSafeInteger(recurso.version_id) && recurso.version_id > 0) {
     const acciones = document.createElement('div');
     acciones.className = 'acciones-tarjeta';
@@ -332,7 +334,7 @@ export function crearTarjeta(recurso, opciones = {}) {
 
   // Convención de T14: gestion-inventario.mjs escucha clicks sobre
   // button[data-ver-ejemplares] dentro de .area-lista.
-  if (!opciones?.sinEjemplares &&
+  if (!opciones?.soloResumen &&
       recurso.seccion === 'biblioteca' && recurso.tipo === 'fisico' &&
       Number.isSafeInteger(recurso.id) && recurso.id > 0) {
     const boton = document.createElement('button');
