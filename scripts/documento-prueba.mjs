@@ -1,6 +1,6 @@
-// Crea un documento PDF ficticio publicado para probar el listado y la
+// Crea documentos PDF ficticios publicados para probar el listado y la
 // descarga de Documentación. Solo base local de desarrollo.
-// Reejecutable: si DOC-TEST ya existe, no duplica nada.
+// Reejecutable: omite los documentos que ya existen.
 import pg from 'pg';
 import { randomUUID, createHash } from 'node:crypto';
 import { mkdir, writeFile, unlink } from 'node:fs/promises';
@@ -14,6 +14,12 @@ if (process.env.NODE_ENV !== 'development' ||
   throw new Error('Usa exclusivamente una base local de desarrollo de Aula Circular');
 }
 
+const documentos = [
+  { codigo: 'DOC-TEST', titulo: 'Documento de prueba', descripcion: 'PDF ficticio para comprobar el listado y la descarga de Documentacion.' },
+  { codigo: 'DOC-TEST-2', titulo: 'Acta de prueba', descripcion: 'Segundo PDF ficticio de prueba del area de Documentacion.' },
+  { codigo: 'DOC-TEST-3', titulo: 'Circular de prueba', descripcion: 'Tercer PDF ficticio de prueba del area de Documentacion.' }
+];
+
 const carpeta = fileURLToPath(
   new URL('../almacen_privado/documentos/', import.meta.url)
 );
@@ -21,29 +27,33 @@ const pool = new pg.Pool({ connectionTimeoutMillis: 3000 });
 const cliente = await pool.connect();
 let nombreInterno = null;
 try {
-  await cliente.query('BEGIN');
-  const existe = await cliente.query(
-    "SELECT 1 FROM documento WHERE codigo = 'DOC-TEST'"
-  );
-  if (existe.rowCount) {
-    await cliente.query('ROLLBACK');
-    console.log('DOC-TEST ya existe; no se ha cambiado nada.');
-  } else {
+  await mkdir(carpeta, { recursive: true, mode: 0o700 });
+  for (const documento of documentos) {
+    nombreInterno = null;
+    await cliente.query('BEGIN');
+    const existe = await cliente.query(
+      'SELECT 1 FROM documento WHERE codigo = $1',
+      [documento.codigo]
+    );
+    if (existe.rowCount) {
+      await cliente.query('ROLLBACK');
+      console.log(`${documento.codigo} ya existe; no se ha cambiado nada.`);
+      continue;
+    }
     // PDF mínimo generado en memoria: no depende de archivos del repositorio.
     const pdf = await PDFDocument.create();
     const fuente = await pdf.embedFont(StandardFonts.Helvetica);
     const pagina = pdf.addPage([595, 842]);
-    pagina.drawText('Documento de prueba', { x: 60, y: 760, size: 24, font: fuente });
-    pagina.drawText(
-      'PDF ficticio para comprobar el listado y la descarga de Documentacion.',
-      { x: 60, y: 730, size: 12, font: fuente, maxWidth: 475 }
-    );
+    pagina.drawText(documento.titulo, { x: 60, y: 760, size: 24, font: fuente });
+    pagina.drawText(documento.descripcion, {
+      x: 60, y: 730, size: 12, font: fuente, maxWidth: 475
+    });
     const contenido = Buffer.from(await pdf.save());
     const sha256 = createHash('sha256').update(contenido).digest('hex');
 
-    await mkdir(carpeta, { recursive: true, mode: 0o700 });
-    nombreInterno = randomUUID() + '.pdf';
-    await writeFile(path.join(carpeta, nombreInterno), contenido, {
+    const nombre = randomUUID() + '.pdf';
+    nombreInterno = nombre;
+    await writeFile(path.join(carpeta, nombre), contenido, {
       flag: 'wx',
       mode: 0o600
     });
@@ -55,27 +65,29 @@ try {
           tamano_bytes, formato, paginas, sha256)
        VALUES ($1, 'application/pdf', $2, true, $3, 'PDF', 1, $4)
        RETURNING id`,
-      ['Documento de prueba.pdf', nombreInterno, contenido.length, sha256]
+      [documento.titulo + '.pdf', nombre, contenido.length, sha256]
     );
-    const documento = await cliente.query(
+    const registro = await cliente.query(
       `INSERT INTO documento
          (codigo, titulo, propietario, procedencia, curso_id, estado_editorial)
-       VALUES ('DOC-TEST', 'Documento de prueba', 'Centro educativo', 'Centro',
-               NULL, 'publicado')
-       RETURNING id`
+       VALUES ($1, $2, 'Centro educativo', 'Centro', NULL, 'publicado')
+       RETURNING id`,
+      [documento.codigo, documento.titulo]
     );
     const version = await cliente.query(
       `INSERT INTO documento_version
          (documento_id, numero_version, fecha, archivo_id, actual, estado_version)
        VALUES ($1, 1, CURRENT_DATE, $2, true, 'vigente')
        RETURNING id`,
-      [documento.rows[0].id, archivo.rows[0].id]
+      [registro.rows[0].id, archivo.rows[0].id]
     );
     await cliente.query('COMMIT');
-    console.log(`Documento de prueba publicado (DOC-TEST, versión ${version.rows[0].id}).`);
+    nombreInterno = null;
+    console.log(`${documento.codigo} publicado (versión ${version.rows[0].id}).`);
   }
 } catch (error) {
   await cliente.query('ROLLBACK').catch(() => {});
+  // Solo se borra el archivo de la transacción fallida, no los ya confirmados.
   if (nombreInterno) await unlink(path.join(carpeta, nombreInterno)).catch(() => {});
   throw error;
 } finally {
