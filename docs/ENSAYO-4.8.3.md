@@ -5,7 +5,7 @@
 - **Plan:** 370 h (la ampliación de 500 h no aplica)
 - **Fecha del ensayo:** 03/12/2026
 - **Versión observada:** `interfaz-y-accesibilidad`, commit de la corrección (ver §5)
-- **Tipo de ensayo:** técnico, con un revisor ajeno al desarrollo de estas pantallas.
+- **Tipo de ensayo:** técnico, con un revisor **simulado** (rol ajeno al desarrollo de estas pantallas).
   No es una validación con alumnado ni una sesión entre compañeros.
 
 ## 1. Guion de uso
@@ -83,7 +83,7 @@ operaciones y el docente, todas.
 ## 4. Segunda pasada
 
 Misma tarea 2, ya corregida: «Operación #1 · Fundamentos de programación · Reservada ·
-cede: A04 · recibe: Alumno Demo». El revisor responde quién cede y en qué estado.
+cede: A04 · recibe: Alumno Demo». El revisor simulado responde quién cede y en qué estado.
 
 | Anchura | Desbordamiento | Resultado |
 |---------|----------------|-----------|
@@ -104,9 +104,9 @@ cede: A04 · recibe: Alumno Demo». El revisor responde quién cede y en qué es
 - **Commit de referencia:** `6f5731d` (corrección y pruebas). Guion y registro: `aaf89ce`.
 - **Archivos reproducibles:** los cinco del §3 y esta nota.
 - **Capturas:** antes y después de Cesiones a 1440 px; después a 320 px.
-- **Autores:** corrección, pruebas y medición, Miguel (repositorio del equipo).
-  Observación y repetición: revisor ajeno al desarrollo (ensayo técnico).
-- **Revisión de la pareja:** pendiente de registrar su contribución técnica.
+- **Autores:** Miguel y Jaime. Corrección, pruebas y medición, Miguel; guion,
+  observación y repetición con el revisor simulado, Jaime.
+- **Revisión de la pareja:** pendiente de registrar su revisión de la corrección.
 - **Límite:** ensayo técnico con datos ficticios; no se presenta como validación con
   alumnado.
 - **PDF de evidencia:** 2 páginas y 231 KB, dentro del límite (máximo 3 páginas y 10 MB).
