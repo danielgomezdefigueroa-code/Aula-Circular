@@ -53,7 +53,7 @@ test('Cesiones, moderación y reasignación con PostgreSQL y HTTP reales',async 
     await t.test('Cesión completa: solicitud propia, reserva única, entrega repetida e historial',async()=>{
       const x=await anuncio();await aprobar(x);assert.equal((await post(a,'/api/solicitudes',{ejemplarId:x.ejemplar})).status,422);
       const s=await solicitar(b,x);assert.equal((await post(b,'/api/solicitudes',{ejemplarId:x.ejemplar})).status,409);
-      assert.equal((await asignar(s)).status,201);const op=(await pedir(d,'/api/operaciones')).datos[0];
+      assert.equal((await asignar(s)).status,201);const op=(await pedir(d,'/api/operaciones')).datos[0];assert.equal(op.origen_alias,'Cuenta a');assert.equal(op.destino_alias,'Cuenta b');
       assert.equal((await post(b,`/api/gestion/operaciones/${op.id}/entregar`)).status,403);
       assert.equal((await post(b,'/api/solicitudes',{ejemplarId:x.ejemplar})).status,409);
       const entregas=await Promise.all([post(d,`/api/gestion/operaciones/${op.id}/entregar`),post(d,`/api/gestion/operaciones/${op.id}/entregar`)]);assert.deepEqual(entregas.map(r=>r.status),[200,200]);
