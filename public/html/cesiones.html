@@ -39,9 +39,11 @@
       <ul id="operaciones"></ul>
       <h2>Avisos propios</h2>
       <ul id="avisos"></ul>
-      <button id="anterior">Anterior</button>
-      <span id="pagina"></span>
-      <button id="siguiente">Siguiente</button>
+      <nav class="paginacion" aria-label="Paginación de cesiones">
+        <button type="button" id="anterior" class="boton-sec">Anterior</button>
+        <span id="pagina" aria-live="polite"></span>
+        <button type="button" id="siguiente" class="boton-sec">Siguiente</button>
+      </nav>
     </section>
     <script type="module" src="../mjs/shell.mjs"></script>
     <script type="module" src="../mjs/cesiones.mjs"></script>
