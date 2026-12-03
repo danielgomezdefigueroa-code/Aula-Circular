@@ -101,8 +101,7 @@ cede: A04 · recibe: Alumno Demo». El revisor responde quién cede y en qué es
 
 ## 5. Evidencia y revisión
 
-- **Commit de referencia:** pendiente de asignar al cerrar esta nota (rama
-  `interfaz-y-accesibilidad`).
+- **Commit de referencia:** `6f5731d` (corrección y pruebas). Guion y registro: `aaf89ce`.
 - **Archivos reproducibles:** los cinco del §3 y esta nota.
 - **Capturas:** antes y después de Cesiones a 1440 px; después a 320 px.
 - **Autores:** corrección, pruebas y medición, Miguel (repositorio del equipo).
@@ -110,4 +109,7 @@ cede: A04 · recibe: Alumno Demo». El revisor responde quién cede y en qué es
 - **Revisión de la pareja:** pendiente de registrar su contribución técnica.
 - **Límite:** ensayo técnico con datos ficticios; no se presenta como validación con
   alumnado.
+- **PDF de evidencia:** 2 páginas y 231 KB, dentro del límite (máximo 3 páginas y 10 MB).
+  Se entrega en el campo de evidencia de la tarea y no se guarda en el repositorio,
+  igual que en 4.8.1 (`cc3e83f`).
 - **Sin credenciales ni datos personales.**
