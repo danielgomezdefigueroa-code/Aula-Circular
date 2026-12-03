@@ -108,7 +108,7 @@ cede: A04 · recibe: Alumno Demo». El revisor simulado responde quién cede y e
   observación y repetición con el revisor simulado, Jaime.
 - **Límite:** ensayo técnico con datos ficticios; no se presenta como validación con
   alumnado.
-- **PDF de evidencia:** 2 páginas y 231 KB, dentro del límite (máximo 3 páginas y 10 MB).
+- **PDF de evidencia:** 2 páginas y 236 KB, dentro del límite (máximo 3 páginas y 10 MB).
   Se entrega en el campo de evidencia de la tarea y no se guarda en el repositorio,
   igual que en 4.8.1 (`cc3e83f`).
 - **Sin credenciales ni datos personales.**
