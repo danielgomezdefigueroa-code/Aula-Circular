@@ -22,6 +22,8 @@
       aviso explica su estado y las áreas quedan ocultas.
     - Las respuestas se leen de forma tolerante ({ datos: ... } o plano). */
 
+import { validarAcceso, validarRegistro } from './validacion-formularios.mjs';
+
 const API = '/api';
 const DESTINO = 'index.html';   // la página principal: se pasa al entrar o al registrarse
 
@@ -126,7 +128,7 @@ function limpiarErrores() {
 function mostrarErrores(errores) {
   limpiarErrores();
   const resumen = $('resumen-errores');
-  const titulo = document.createElement('h3');
+  const titulo = document.createElement('h2');
   titulo.textContent = errores.length === 1 ? 'Hay un error' : 'Hay ' + errores.length + ' errores';
   resumen.append(titulo);
   for (const { id, texto } of errores) {
@@ -204,49 +206,8 @@ async function conEspera(boton, textoEspera, tarea) {
   }
 }
 
-/* --- Validación en el cliente (ayuda; decide el servidor) --- */
-const longitud = (texto) => [...texto].length;   // cuenta caracteres Unicode, no unidades UTF-16
-
-function validarRegistro() {
-  const e = [];
-  if (!$('reg-alias').value.trim()) e.push({ id: 'reg-alias', texto: 'Escribe un alias.' });
-  const correo = $('reg-correo').value.trim();
-  if (!correo) e.push({ id: 'reg-correo', texto: 'Escribe tu correo.' });
-  else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) e.push({ id: 'reg-correo', texto: 'El correo no tiene un formato válido.' });
-  if (!$('reg-curso').value) e.push({ id: 'reg-curso', texto: 'Elige el curso que solicitas.' });
-  const clave = $('reg-contrasena').value;
-  if (!clave) e.push({ id: 'reg-contrasena', texto: 'Escribe una contraseña.' });
-  else if (longitud(clave) < 15) e.push({ id: 'reg-contrasena', texto: 'La contraseña debe tener al menos 15 caracteres.' });
-  else if (longitud(clave) > 128) e.push({ id: 'reg-contrasena', texto: 'La contraseña admite 128 caracteres como máximo.' });
-  return e;
-}
-
-function validarAcceso() {
-  const e = [];
-
-  const correo = $('acc-correo').value.trim();
-
-  if (!correo) {
-    e.push({
-      id: 'acc-correo',
-      texto: 'Escribe tu correo.'
-    });
-  } else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) {
-    e.push({
-      id: 'acc-correo',
-      texto: 'El correo no tiene un formato válido.'
-    });
-  }
-
-  if (!$('acc-contrasena').value) {
-    e.push({
-      id: 'acc-contrasena',
-      texto: 'Escribe tu contraseña.'
-    });
-  }
-
-  return e;
-}
+/* --- Validación en el cliente (ayuda; decide el servidor) ---
+    Las reglas están en validacion-formularios.mjs, sin DOM, para poder probarlas. */
 
 /* --- Paneles: visitante, pendiente y activa --- */
 function mostrarPanel(nombre, enfocar = true) {
@@ -308,7 +269,12 @@ async function comprobarSesion({ avisar = false } = {}) {
 $('form-registro').addEventListener('submit', async (evento) => {
   evento.preventDefault();
   limpiarErrores();
-  const errores = validarRegistro();
+  const errores = validarRegistro({
+    alias: $('reg-alias').value,
+    correo: $('reg-correo').value,
+    curso: $('reg-curso').value,
+    contrasena: $('reg-contrasena').value
+  });
   if (errores.length) return mostrarErrores(errores);
 
   // Solo los campos que espera el servidor. Rol, estado y curso confirmado
@@ -357,7 +323,10 @@ $('form-registro').addEventListener('submit', async (evento) => {
 $('form-acceso').addEventListener('submit', async (evento) => {
   evento.preventDefault();
   limpiarErrores();
-  const errores = validarAcceso();
+  const errores = validarAcceso({
+    correo: $('acc-correo').value,
+    contrasena: $('acc-contrasena').value
+  });
   if (errores.length) return mostrarErrores(errores);
 
   const cuerpo = { correo: $('acc-correo').value.trim(), clave: $('acc-contrasena').value };

@@ -231,6 +231,10 @@ export async function crearAplicacion(pool, { origen, secreto, esquema='public',
     const r=await pool.query('SELECT id,titulo,tipo FROM recurso_demo WHERE titulo ILIKE $1 ORDER BY id',['%'+texto+'%']);
     res.json({datos:r.rows});
   });
+  // Puerta de entrada: la raíz sirve la página de inicio en html/.
+  // (Se retiró public/index.html, que solo redirigía a html/index.html.)
+  app.get('/', (_req, res) => res.redirect('/html/index.html'));
+
   app.use(express.static(fileURLToPath(new URL('../public/',import.meta.url))));
   app.use((_req,res) => res.status(404).json({error:'NO_ENCONTRADO'}));
   app.use((error,_req,res,_next) => {

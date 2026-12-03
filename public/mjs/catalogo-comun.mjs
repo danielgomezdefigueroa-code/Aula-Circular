@@ -28,6 +28,8 @@ const secciones = {
 const estados = {
   disponible: 'Disponible',
   publicado: 'Publicado',
+  retirado: 'Archivado',
+  borrador: 'Borrador',
   'no disponible': 'No disponible'
 };
 
@@ -75,7 +77,24 @@ export function puedeConsultar(identidad) {
 
 export function textoError(respuesta, cuerpo, contexto = 'el catálogo') {
   if (respuesta.status === 401) return 'Tu sesión ha caducado. Vuelve a iniciar sesión.';
-  if (cuerpo?.error === 'MATERIAL_DE_OTRO_CURSO') return 'MATERIAL_DE_OTRO_CURSO';
+  if (cuerpo?.error === 'CURSO_NO_DISPONIBLE') {
+    return 'El curso que habías elegido ya no está activo. Se ha quitado del filtro; puedes seguir buscando.';
+  }
+  if (cuerpo?.error === 'MATERIAL_DE_OTRO_CURSO') {
+    return 'Este material pertenece a otro curso. Solo puedes solicitar material de tu curso.';
+  }
+  if (cuerpo?.error === 'EJEMPLAR_NO_DISPONIBLE') {
+    return 'Este ejemplar ya no está disponible. Elige otro.';
+  }
+  if (cuerpo?.error === 'SOLICITUD_PROPIA') {
+    return 'No puedes solicitar tu propio ejemplar.';
+  }
+  if (respuesta.status === 409) {
+    return 'Otra persona ha cambiado este recurso a la vez. Actualiza la lista y vuelve a intentarlo.';
+  }
+  if (respuesta.status === 422) {
+    return 'Revisa los filtros: hay un valor que no es válido. Corrige el campo y vuelve a buscar.';
+  }
   if (respuesta.status === 403) return 'Necesitas una cuenta activa de alumnado o docencia para consultar ' + contexto + '.';
   return cuerpo?.mensaje ?? cuerpo?.error ?? 'No se pudo cargar ' + contexto + '.';
 }
@@ -117,7 +136,7 @@ function parrafo(clase, texto) {
   return elemento;
 }
 
-export function crearLineaEjemplar(ejemplar, identidad, mostrar) {
+export function crearLineaEjemplar(ejemplar, identidad, mostrar, recargar) {
   const fila = document.createElement('p');
   fila.className = 't14-edicion-codigo';
   const codigo = document.createElement('span');
@@ -172,6 +191,9 @@ export function crearLineaEjemplar(ejemplar, identidad, mostrar) {
     actualizarEtiqueta();
   });
   boton.addEventListener('click', async () => {
+    // Doble pulsación: el botón se bloquea antes de la petición. El servidor
+    // mantiene la unicidad, así que un reintento no crea dos solicitudes.
+    if (boton.disabled) return;
     boton.disabled = true;
     actualizarEtiqueta();
     try {
@@ -187,10 +209,18 @@ export function crearLineaEjemplar(ejemplar, identidad, mostrar) {
         boton.disabled = false;
         actualizarEtiqueta();
         mostrar(textoError(respuesta, cuerpo, 'el préstamo'), true);
+        // Si el ejemplar ya no está libre, la lista debe dejar de ofrecerlo.
+        if (cuerpo?.error === 'EJEMPLAR_NO_DISPONIBLE' || respuesta.status === 409) {
+          recargar?.();
+        }
         return;
       }
       const pendiente = document.createElement('span');
-      pendiente.textContent = 'Préstamo pendiente';
+      // La solicitud queda pendiente de revisión docente; nunca se muestra
+      // como reservada. Si el servidor devolviera otro estado, no se inventa.
+      pendiente.textContent = cuerpo?.datos?.estado === 'pendiente'
+        ? 'Préstamo pendiente'
+        : 'Solicitud enviada';
       boton.replaceWith(pendiente);
       mostrar('Solicitud de préstamo enviada. Un docente la revisará.');
     } catch {
@@ -203,7 +233,7 @@ export function crearLineaEjemplar(ejemplar, identidad, mostrar) {
   return fila;
 }
 
-export function crearTarjeta(recurso) {
+export function crearTarjeta(recurso, opciones = {}) {
   const tarjeta = document.createElement('li');
   tarjeta.className = 'tarjeta';
 
@@ -258,7 +288,9 @@ export function crearTarjeta(recurso) {
     .filter(Boolean));
 
   // Disponibilidad real: la API descuenta las reservas activas por ejemplar.
-  if (recurso.seccion === 'biblioteca' && recurso.tipo === 'fisico' &&
+  // Inicio reutiliza la tarjeta sin estas funciones, que son solo de Biblioteca.
+  if (!opciones?.soloResumen &&
+      recurso.seccion === 'biblioteca' && recurso.tipo === 'fisico' &&
       Number.isInteger(recurso.total_ejemplares) &&
       Number.isInteger(recurso.ejemplares_disponibles)) {
     const total = recurso.total_ejemplares;
@@ -270,13 +302,15 @@ export function crearTarjeta(recurso) {
   }
 
   // Solo enlazar a la descarga protegida cuando la API aporta una versión autorizada.
-  if (recurso.seccion === 'documentacion' && recurso.modalidad === 'descarga' &&
+  // Inicio muestra el resumen; la descarga vive solo en Recursos · Documentación.
+  if (!opciones?.soloResumen &&
+      recurso.seccion === 'documentacion' && recurso.modalidad === 'descarga' &&
       Number.isSafeInteger(recurso.version_id) && recurso.version_id > 0) {
     const acciones = document.createElement('div');
     acciones.className = 'acciones-tarjeta';
     const enlace = document.createElement('a');
     enlace.className = 'boton-sec enlace-descarga';
-    enlace.href = `/api/documentos/versiones/${recurso.version_id}/descargar`;
+    enlace.href = `/api/documentos/${recurso.id}/vigente/descargar`;
     enlace.textContent = 'Descargar PDF';
     acciones.append(enlace);
     tarjeta.append(acciones);
@@ -302,7 +336,8 @@ export function crearTarjeta(recurso) {
 
   // Convención de T14: gestion-inventario.mjs escucha clicks sobre
   // button[data-ver-ejemplares] dentro de .area-lista.
-  if (recurso.seccion === 'biblioteca' && recurso.tipo === 'fisico' &&
+  if (!opciones?.soloResumen &&
+      recurso.seccion === 'biblioteca' && recurso.tipo === 'fisico' &&
       Number.isSafeInteger(recurso.id) && recurso.id > 0) {
     const boton = document.createElement('button');
     boton.type = 'button';
