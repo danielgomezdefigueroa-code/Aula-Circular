@@ -1,6 +1,6 @@
 # 5.9.1 · Demostrar un cambio técnico propio
 
-- **Autor:** Miguel Piña (`mipguerrero26`)
+- **Autor:** Miguel
 - **Fecha del ensayo:** 2026-12-04
 - **Tarea:** 5.9.1, individual, 2 h personales (20 h-equipo), plan de 370 h
 - **Rama:** `interfaz-y-accesibilidad`
@@ -77,7 +77,7 @@ Guion para quien reproduzca el caso:
 
 Revisor: ______________________________ · Fecha: ______________ · Corrección: ______________________________________
 
-## 6. Simulación de la revisión (autorrevisión)
+## 6. Simulación de la revisión
 
 No sustituye al paso 4: la revisión válida la firma otra persona. Solo comprueba que el guion se puede seguir sin contexto previo. La ejecuté yo mismo el 2026-12-04 en un **contexto de navegador limpio** (sin cookies ni sesión) y con una cuenta nueva: «Revisor 591», `revisor591-2@example.test`, 1º DAW.
 
