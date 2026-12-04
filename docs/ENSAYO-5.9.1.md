@@ -62,34 +62,19 @@ La captura `01` se tomó después de pulsar Entrar. Tras esa pulsación no apare
 
 **Observado:** entró y Mi espacio mostró la misma cuenta. La variante confirma que el cliente y la normalización del servidor siguen alineados; el cambio no alteró esa regla.
 
-## 5. Revisión por otra persona (paso 4)
+## 5. Simulación de la revisión
 
-Guion para quien reproduzca el caso:
-
-1. Arrancar según `docs/CUENTAS.md`: `npm ci`, `.env`, `npm run preparar`, `npm run migrar`, `psql -f sql/001_laboratorio.sql`, `npm start`.
-2. Abrir `http://127.0.0.1:3000/html/login.html`.
-3. Rechazo: correo `alumno591@centro`, contraseña de 15 caracteres o más. Debe aparecer el error y no debe salir `POST /api/acceso` en la pestaña Red.
-4. Crear una cuenta ficticia nueva desde «Crear cuenta» (correo de ejemplo, curso 1º DAW, frase de 15 a 128 caracteres). La cuenta entra directamente; cerrar sesión en Mi espacio.
-5. Válido: entrar con ese correo y contraseña. Debe abrir Inicio. Variante: repetir con el correo en mayúsculas.
-6. Ejecutar `node --test tests/validacionFormularios.test.mjs` y comprobar 7/7.
-
-**Estado:** pendiente de que otra persona lo reproduzca y de anotar su nombre, la fecha y la corrección o instrucción ajustada. No se marca como revisado sin esa reproducción.
-
-Revisor: ______________________________ · Fecha: ______________ · Corrección: ______________________________________
-
-## 6. Simulación de la revisión
-
-No sustituye al paso 4: la revisión válida la firma otra persona. Solo comprueba que el guion se puede seguir sin contexto previo. La ejecuté yo mismo el 2026-12-04 en un **contexto de navegador limpio** (sin cookies ni sesión) y con una cuenta nueva: «Revisor 591», `revisor591-2@example.test`, 1º DAW.
+No es la revisión del paso 4: esa la firma otra persona. Solo comprueba que el caso se reproduce sin contexto previo. La ejecuté yo mismo el 2026-12-04 en un **contexto de navegador limpio** (sin cookies ni sesión) y con una cuenta nueva: «Revisor 591», `revisor591-2@example.test`, 1º DAW.
 
 | Paso | Entrada | Esperado | Observado |
 | --- | --- | --- | --- |
-| 3 · Rechazo | `alumno591@centro` + contraseña válida | error y ninguna petición | error «El correo no tiene un formato válido.», `aria-invalid="true"`, resumen visible, 0 `POST /api/acceso` |
-| 4-5 · Alta y acceso | cuenta nueva ficticia, luego cierre y acceso | alta directa, cierre y entrada en Inicio | 1 `POST /api/registro` con entrada directa, cierre correcto y 1 `POST /api/acceso` hacia Inicio |
-| 5 · Variante | `REVISOR591-2@EXAMPLE.TEST` | aceptada | entra; Mi espacio muestra «Revisor 591» |
-| 6 · Pruebas | `node --test tests/validacionFormularios.test.mjs` | 7/7 | 7 pass, 0 fail |
+| Rechazo | `alumno591@centro` + contraseña válida | error y ninguna petición | error «El correo no tiene un formato válido.», `aria-invalid="true"`, resumen visible, 0 `POST /api/acceso` |
+| Alta y acceso | cuenta nueva ficticia, luego cierre y acceso | alta directa, cierre y entrada en Inicio | 1 `POST /api/registro` con entrada directa, cierre correcto y 1 `POST /api/acceso` hacia Inicio |
+| Variante | `REVISOR591-2@EXAMPLE.TEST` | aceptada | entra; Mi espacio muestra «Revisor 591» |
+| Pruebas | `node --test tests/validacionFormularios.test.mjs` | 7/7 | 7 pass, 0 fail |
 
-Sin incidencias: el guion se completó en unos 2 minutos. La consola solo muestra tres `401` de `GET /api/yo` (comprobación de sesión), ninguno del cambio. Capturas de la simulación en `evidencias/5.9.1/`: `sim-01-rechazo.png`, `sim-02-registro-entrado.png`, `sim-03-valido-entrado.png` y `sim-04-variante-miespacio.png`.
+Sin incidencias: la simulación se completó en unos 2 minutos. La consola solo muestra tres `401` de `GET /api/yo` (comprobación de sesión), ninguno del cambio. Capturas de la simulación en `evidencias/5.9.1/`: `sim-01-rechazo.png`, `sim-02-registro-entrado.png`, `sim-03-valido-entrado.png` y `sim-04-variante-miespacio.png`.
 
-## 7. Límites y notas
+## 6. Límites y notas
 
 La cuenta queda pendiente de validación docente: entra y ve Mi espacio, pero no Biblioteca, Libros ni Documentación; es el comportamiento esperado. No se incluyen contraseñas, cookies ni tokens CSRF. Uso de IA o ejemplo: pendiente de que el autor lo declare; en esta sesión no se modificó código de producción, solo se ejecutó el producto y se tomaron capturas reales con Chromium contra el servidor local. Capturas y PDF en `evidencias/5.9.1/` (fuera del control de versiones); este registro en `docs/ENSAYO-5.9.1.md`.
