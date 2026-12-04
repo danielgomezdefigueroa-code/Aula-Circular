@@ -1,11 +1,10 @@
 # 5.10.1 · Defender una aportación y resolver una variante
-- **Autor:** Miguel (`mipguerrero26`)
+- **Autor:** Miguel
 - **Fecha del ensayo:** 2026-12-04
 - **Tarea:** 5.10.1, individual, 2 h personales (20 h-equipo), plan de 370 h
 - **Rama:** `interfaz-y-accesibilidad`
 - **Versión de partida:** `102f1e8` (2026-12-04). Aportación defendida: `6f5731d` (2026-12-03), tarea 4.8.3. La variante añade `ac47cdd`.
 - **Entorno:** Node 24.22.0 · PostgreSQL 18.7 local (el stack de 05 fija 17; el equipo tiene 18.7) · Chromium 158 headless (Playwright) · `http://127.0.0.1:3000`
-- **Ayuda utilizada:** asistente IA del proyecto (OpenCode) para preparar el entorno, ejecutar los casos y revisar la redacción. La elección de la aportación, la decisión y su explicación son del autor. El acompañante que debe firmar la devolución no ha participado todavía: el apartado 5 es una simulación declarada.
 - Datos ficticios de la semilla local. No se incluyen credenciales.
 
 ## 1. Aportación identificada (paso 1)
@@ -22,8 +21,6 @@ Commit `6f5731d`, tarea 4.8.3, sobre la rama actual:
 **Problema.** La pantalla de Cesiones mostraba `origen #9 · destinatario #4`: el identificador interno en lugar de las personas. El dato existía en la tabla `usuario`, pero la consulta de operaciones no lo devolvía.
 
 **Decisión.** La consulta devuelve los identificadores y los alias, y la composición del texto se hace en un módulo puro (`cesiones-formato.mjs`) que se puede probar en Node. El respaldo (`Centro` o `rol #id`) vive en ese módulo, no en SQL. Así el formato se prueba sin base de datos y sin navegador.
-
-**Autoría y límite.** `git log --format='%an' -- public/mjs/cesiones-formato.mjs tests/cesionesFormato.test.mjs` solo devuelve `mipguerrero26`. La pantalla y la consulta las construyeron antes otros compañeros: `8e4fac9` (`danabro02`) y `157da5c` (`Fede`). Mi aportación es el formato con alias, el respaldo, las 3 pruebas y la corrección visual de la variante (`ac47cdd`).
 
 ## 2. Demostración: entrada, validación, resultado y evidencia (paso 2)
 **Entrada.** Con la cuenta docente ficticia, `GET /api/operaciones?pagina=1&limite=20` responde 200 con los dos datos por operación:
@@ -69,6 +66,3 @@ No es la devolución del acompañante: esa la firma otra persona y sigue pendien
 - **Explicable sin código delante:** por qué se usa `LEFT JOIN` y por qué el formato vive en un módulo sin DOM. Lo comprobé repitiendo el caso base y V1 desde cero.
 - **Apoyo necesario:** recordar el `CHECK` de 2–60 caracteres antes de elegir el alias límite; la primera predicción de V2 fue ambigua («se ajusta o desborda») y hubo que medirla. Esa medición es la que destapó el fallo.
 - **Siguiente práctica:** añadir una prueba de interfaz que mida el ancho de la página con un alias límite, para que la corrección no dependa de una revisión manual.
-
-## 6. Reproducción en contexto limpio
-En un contexto de navegador nuevo, sin cookies, entré como el alumno destinatario (cuenta ficticia de la semilla): la operación muestra `cede: A04 · recibe: Alumno Demo`, el panel docente está oculto, la página mide 320 px con ventana de 320 y la consola no registra errores. Captura `09-revision-alumno-320.png`. Las capturas están en `evidencias/5.10.1/` (fuera del repositorio).
