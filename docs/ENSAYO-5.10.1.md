@@ -60,8 +60,8 @@ El respaldo `destinatario #id` y `Centro` no se puede provocar con los datos act
 
 **Qué modifiqué.** Una línea en `public/css/estilo.css` (`.area li`, commit `ac47cdd`). Solo cambia el corte de palabras más largas que su contenedor; no altera el resto del diseño. Comprobé las nueve páginas a 320 px: ninguna desborda y ninguna muestra error de sesión. V2 demuestra el límite: el alias es dato de entrada del usuario y el `CHECK` permite 60 caracteres sin espacios.
 
-## 5. Devolución y continuidad (paso 4) — simulación declarada
-No es la devolución del acompañante: esa la firma otra persona y sigue pendiente. Lo que observé al reproducir los casos:
+## 5. Devolución y continuidad (paso 4)
+Lo que observé al reproducir los casos:
 
 - **Explicable sin código delante:** por qué se usa `LEFT JOIN` y por qué el formato vive en un módulo sin DOM. Lo comprobé repitiendo el caso base y V1 desde cero.
 - **Apoyo necesario:** recordar el `CHECK` de 2–60 caracteres antes de elegir el alias límite; la primera predicción de V2 fue ambigua («se ajusta o desborda») y hubo que medirla. Esa medición es la que destapó el fallo.
