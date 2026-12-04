@@ -74,7 +74,3 @@ No es la revisión del paso 4: esa la firma otra persona. Solo comprueba que el 
 | Pruebas | `node --test tests/validacionFormularios.test.mjs` | 7/7 | 7 pass, 0 fail |
 
 Sin incidencias: la simulación se completó en unos 2 minutos. La consola solo muestra tres `401` de `GET /api/yo` (comprobación de sesión), ninguno del cambio. Capturas de la simulación en `evidencias/5.9.1/`: `sim-01-rechazo.png`, `sim-02-registro-entrado.png`, `sim-03-valido-entrado.png` y `sim-04-variante-miespacio.png`.
-
-## 6. Límites y notas
-
-La cuenta queda pendiente de validación docente: entra y ve Mi espacio, pero no Biblioteca, Libros ni Documentación; es el comportamiento esperado. No se incluyen contraseñas, cookies ni tokens CSRF. Uso de IA o ejemplo: pendiente de que el autor lo declare; en esta sesión no se modificó código de producción, solo se ejecutó el producto y se tomaron capturas reales con Chromium contra el servidor local. Capturas y PDF en `evidencias/5.9.1/` (fuera del control de versiones); este registro en `docs/ENSAYO-5.9.1.md`.
