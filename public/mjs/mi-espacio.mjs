@@ -9,6 +9,9 @@ import {
 const perfilDatos = document.querySelector('.perfil-card');
 const perfilEstado = document.querySelector('#estado-badge');
 const perfilRoles = document.querySelector('#perfil-roles');
+const perfilManuales = document.querySelector('#perfil-manuales');
+const manualAlumno = document.querySelector('#manual-alumno');
+const manualDocente = document.querySelector('#manual-docente');
 const avisoAlumno = document.querySelector('#aviso-alumno');
 const seccionAnuncios = document.querySelector('#seccion-anuncios');
 const form = document.querySelector('#anuncio');
@@ -445,6 +448,17 @@ function nuevo() {
   historial.replaceChildren();
 }
 
+function mostrarManuales(datos) {
+  const roles = Array.isArray(datos.roles) ? datos.roles : [];
+
+  const esDocente = roles.includes('docente');
+  const esAlumno = roles.includes('alumno');
+
+  manualAlumno.hidden = !esAlumno;
+  manualDocente.hidden = !esDocente;
+  perfilManuales.hidden = !(esAlumno || esDocente);
+}
+
 function mostrarPerfil(datos) {
   perfilDatos.hidden = false;
   // Título dinámico con el alias (nombre de usuario) logueado
@@ -453,6 +467,7 @@ function mostrarPerfil(datos) {
   perfilEstado.textContent = estadosCuenta[datos.estado] ?? datos.estado ?? '';
   perfilEstado.className = 'estado-badge estado-badge--' + (datos.estado || 'pendiente');
   perfilRoles.textContent = datos.roles.length ? datos.roles.join(', ') : 'Sin roles';
+  mostrarManuales(datos);
 
   // Lógica simplificada: solo mostrar "Curso" con su estado
   const cursoConfirmado = datos.curso_confirmado;
@@ -492,6 +507,9 @@ function mostrarPerfil(datos) {
 
 function limpiarTodo() {
   perfilDatos.hidden = true;
+  perfilManuales.hidden = true;
+  manualAlumno.hidden = true;
+  manualDocente.hidden = true;
   seccionPanel.hidden = true;
   seccionAnuncios.hidden = true;
   avisoAlumno.hidden = true;
