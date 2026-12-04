@@ -687,6 +687,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .aviso-cuenta p + p { margin-top: 8px; }
 
 .area { min-height: 0; }
+.area li { overflow-wrap: anywhere; }
 
 /* --- Pie común ---
     Pie compartido por todas las páginas: mismo ancho que el
