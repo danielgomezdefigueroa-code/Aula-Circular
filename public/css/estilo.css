@@ -1353,3 +1353,83 @@ input[type="checkbox"] {
     transition: none;
   }
 }
+
+/* =========================================
+   Manuales de usuario - Mi espacio
+   ========================================= */
+
+.perfil-manuales {
+  width: 100%;
+  grid-column: 1 / -1;
+  box-sizing: border-box;
+  margin-top: 12px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.perfil-manuales h3 {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.manual-card {
+  padding: 18px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 12px;
+  background: rgba(128, 128, 128, 0.04);
+}
+
+.manual-card h4 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.manual-card p {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.manual-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.manual-acciones a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 10px 16px;
+  text-decoration: none;
+  text-align: center;
+}
+
+.manual-acciones a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.perfil-manuales[hidden],
+.manual-card[hidden] {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .manual-card {
+    padding: 14px;
+  }
+
+  .manual-acciones {
+    flex-direction: column;
+  }
+
+  .manual-acciones a {
+    width: 100%;
+  }
+}
