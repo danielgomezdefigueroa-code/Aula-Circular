@@ -238,3 +238,11 @@ Los resultados de pruebas anteriores no acreditan la versión integrada: ejecuta
 ## Evidencias y colaboración
 
 Guardar versiones reales, salud, catálogo, filtro y resultados de pruebas realizadas. Anotar quién ejecutó cada tarea; no atribuir pruebas sin evidencia.
+
+## Integración de pruebas y ensayos de Federico
+
+La [revisión de servidor y datos](INTEGRACION-SERVIDOR-DATOS-FEDE.md) identifica
+los cambios recuperados de SP3, SP5, SP6 y SP7 y cómo ejecutar sus pruebas
+contra la aplicación actual. Las bitácoras de [SP8](SP8-COPIAS-RESTAURACION-FEDE.md),
+[SP9](SP9-DESPLIEGUE-SEGURO-FEDE.md) y [SP10](SP10-CONTINUIDAD-FEDE.md)
+detallan los ensayos locales y las dependencias privadas de los respaldos.
