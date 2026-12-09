@@ -23,3 +23,8 @@ pruebas_t6/
 
 # Archivos locales de Playwright
 .playwright-mcp
+.accesos-restauracion-local.json
+.env-ensayo-*
+
+respaldo/
+*.dump
