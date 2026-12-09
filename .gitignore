@@ -28,3 +28,4 @@ pruebas_t6/
 
 respaldo/
 *.dump
+.admin-local.json

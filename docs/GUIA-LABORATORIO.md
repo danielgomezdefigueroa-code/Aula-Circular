@@ -246,3 +246,15 @@ los cambios recuperados de SP3, SP5, SP6 y SP7 y cómo ejecutar sus pruebas
 contra la aplicación actual. Las bitácoras de [SP8](SP8-COPIAS-RESTAURACION-FEDE.md),
 [SP9](SP9-DESPLIEGUE-SEGURO-FEDE.md) y [SP10](SP10-CONTINUIDAD-FEDE.md)
 detallan los ensayos locales y las dependencias privadas de los respaldos.
+
+## Integración de administración, cambios de curso e historial
+
+La versión conjunta añade las migraciones 015–017. Antes de arrancarla sobre una
+base existente, detener el servidor y ejecutar `npm.cmd run migrar`. En copias
+históricas de SP8/SP10, comparar primero la restauración con su manifiesto y migrar
+después. Ver [procedencia, actualización y pruebas](INTEGRACION-SERVIDOR-DATOS-DANIEL.md).
+
+El panel docente reúne validación, cambios de curso, moderación y cola de circulación.
+La administración de cuentas, cursos y categorías tiene su propio enlace para admin.
+`npm.cmd run admin:local` crea una cuenta nueva únicamente en el laboratorio local;
+sus credenciales quedan en `.admin-local.json`, excluido de Git.

@@ -118,6 +118,10 @@ function pintarMenu(identidad) {
   const activa = identidad ? puedeVerAreas(identidad) : false;
   const roles = Array.isArray(identidad?.roles) ? identidad.roles : [];
   document.querySelectorAll('[data-area]').forEach((enlace) => {
+    if (enlace.dataset.rol === 'admin') {
+      enlace.hidden = !identidad || identidad.estado !== 'activo' || !roles.includes('admin');
+      return;
+    }
     const soloActiva = enlace.dataset.area !== 'mi-espacio';
     const soloDocente = enlace.dataset.rol === 'docente';
     enlace.hidden = !identidad || (soloActiva && !activa) ||
@@ -159,7 +163,12 @@ function montarMenu() {
     la sesión sea de un docente activo. */
 function insertarEnlaceDocencia() {
   const menu = $('menu-principal');
-  if (!menu || menu.querySelector('a[href="docencia.html"]')) return;
+  if (!menu) return;
+  if (!menu.querySelector('a[href="administracion.html"]')) {
+    const admin=document.createElement('a');admin.href='administracion.html';admin.className='nav-link';
+    admin.dataset.area='administracion';admin.dataset.rol='admin';admin.textContent='Administración';admin.hidden=true;menu.append(admin);
+  }
+  if (menu.querySelector('a[href="docencia.html"]')) return;
   const enlace = document.createElement('a');
   enlace.href = 'docencia.html';
   enlace.className = 'nav-link';
