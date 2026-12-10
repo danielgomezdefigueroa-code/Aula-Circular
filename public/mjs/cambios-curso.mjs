@@ -27,7 +27,7 @@ async function cargarPerfil(identidad) {
     pedir('/cursos').then(res => comprobar(res, 'No se pudieron cargar los cursos.')),
     pedir('/mi-espacio/cambio-curso').then(res => comprobar(res, 'No se pudo consultar tu solicitud.'))
   ]);
-  select.replaceChildren(new Option('Selecciona el nuevo curso', ''));
+  select.replaceChildren(new Option('Elige un curso', ''));
   for (const curso of cursos.datos) {
     if (curso.id !== identidad.curso_confirmado_id) select.add(new Option(curso.nombre, curso.id));
   }

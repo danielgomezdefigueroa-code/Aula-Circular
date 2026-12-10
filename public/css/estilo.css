@@ -491,6 +491,7 @@ h2 { margin: 24px 0 12px; }
   grid-row: 1 / span 2;
   align-self: center;
   justify-self: end;
+  padding: 10px 16px;
 }
 /* Pastilla de estado de la cuenta, junto al alias. El texto va dentro: el
    color no es el único indicador. */
@@ -1487,8 +1488,23 @@ input[type="checkbox"] {
   box-sizing: border-box;
   min-height: 44px;
   padding: 10px 16px;
+  border-radius: 8px;
   text-decoration: none;
   text-align: center;
+}
+
+/* El desplegable «Nuevo curso» de la ficha de usuario no hereda el
+   estilo de los campos: quedaba de 19 px y con la fuente del sistema. */
+#cambio-curso-destino {
+  flex: 1 1 8rem;
+  min-width: 0;
+  max-width: 16rem;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #687a70;
+  border-radius: 8px;
+  font: inherit;
+  background: white;
 }
 
 .manual-acciones a:focus-visible {
