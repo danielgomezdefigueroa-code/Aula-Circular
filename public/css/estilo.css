@@ -1213,6 +1213,31 @@ main h2 {
   width: 100%;
 }
 
+/* Cesiones: filas de anuncios, solicitudes, operaciones y avisos.
+   Sin esto, el motivo y su campo se pintan encima del texto y de los botones. */
+#anuncios li,
+#solicitudes li,
+#operaciones li,
+#avisos li {
+  display: grid;
+  gap: .5rem;
+  align-content: start;
+}
+
+#anuncios li > *,
+#solicitudes li > *,
+#operaciones li > *,
+#avisos li > * {
+  margin: 0;
+}
+
+#anuncios li label,
+#solicitudes li label,
+#operaciones li label {
+  display: grid;
+  gap: .35rem;
+}
+
 /* Filtros de búsqueda */
 
 .filtros-lab,
