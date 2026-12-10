@@ -74,6 +74,8 @@ async function cargar() {
   mostrar(datos.length
     ? 'Selecciona el curso y confirma cada cuenta revisada.'
     : 'No hay cuentas pendientes en esta página.');
+  // Sin cuentas no hay nada que paginar: los botones flotaban sueltos.
+  anterior.parentElement.hidden = datos.length === 0 && pagina === 1;
 
   for (const u of datos) {
     const tarjeta = document.createElement('li');
@@ -137,6 +139,7 @@ document.addEventListener('aula:sesion', async (evento) => {
     paginaTexto.textContent = '';
     anterior.disabled = true;
     siguiente.disabled = true;
+    anterior.parentElement.hidden = true;
     mostrar('Necesitas una cuenta docente activa para validar cuentas.');
     return;
   }
@@ -144,6 +147,7 @@ document.addEventListener('aula:sesion', async (evento) => {
     if (!cursos.length) await cargarCursos();
     await cargar();
   } catch (error) {
+    anterior.parentElement.hidden = true;
     mostrar(error.message, true);
   }
 });
@@ -153,11 +157,13 @@ try {
   if (!identidad) {
     // El shell ya ha enviado a login.html.
   } else if (!esDocenteActivo(identidad)) {
+    anterior.parentElement.hidden = true;
     mostrar('Necesitas una cuenta docente activa para validar cuentas.');
   } else {
     await cargarCursos();
     await cargar();
   }
 } catch (error) {
+  anterior.parentElement.hidden = true;
   mostrar(error.message, true);
 }

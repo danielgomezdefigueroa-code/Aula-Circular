@@ -108,6 +108,7 @@ async function cargarGestion() {
   }
   gestion.querySelector('#cambios-anterior').disabled = pagina === 1;
   gestion.querySelector('#cambios-siguiente').disabled = !cuerpo.siguiente;
+  gestion.querySelector('.paginacion').hidden = cuerpo.datos.length === 0 && pagina === 1;
   mensaje.textContent = cuerpo.datos.length ? 'Página ' + pagina : 'No hay solicitudes en esta página.';
 }
 

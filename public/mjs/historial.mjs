@@ -46,6 +46,7 @@ async function cargar() {
       }return li;
     }));
     $('historial-pagina').textContent='Página '+pagina;
+    $('historial-anterior').parentElement.hidden=pagina===1&&!historial.operaciones.length&&!historial.solicitudes.length&&!avisos.datos.length;
     $('historial-anterior').disabled=pagina===1;$('historial-siguiente').disabled=!historial.hayMas&&avisos.datos.length<10;
     $('estado-historial').textContent='Historial actualizado.';
   } catch(error){

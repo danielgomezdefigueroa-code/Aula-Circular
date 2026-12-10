@@ -8,6 +8,7 @@ async function cargar(){
  lista.replaceChildren();if(!r.ok)throw Error(b?.error??'No se pudo consultar la cola.');
  estado.textContent=b.total+' pendientes · Página '+pagina;
  document.getElementById('cola-anterior').disabled=pagina===1;document.getElementById('cola-siguiente').disabled=pagina*10>=b.total;
+ document.getElementById('cola-anterior').parentElement.hidden=!b.datos.length&&pagina===1;
  for(const x of b.datos){const li=document.createElement('li'),h=document.createElement('h3'),p=document.createElement('p'),a=document.createElement('a');li.className='tarjeta';
  h.textContent=TIPO[x.modalidad]+' #'+x.id+' · '+ACCION[x.accion];p.textContent=x.materiales.map(m=>m.titulo).join(' / ')+' · '+x.estado+(x.faltan.length?' · '+x.faltan.join('; '):'');
  a.href=x.accion==='revisar'?'#cola-anuncios':x.modalidad==='prestamo'?'#titulo-cola':x.modalidad==='intercambio'?'intercambios.html':'cesiones.html';a.textContent=x.modalidad==='prestamo'?'Gestión del préstamo en esta tarjeta':'Abrir gestión';li.append(h,p,a);
@@ -31,8 +32,8 @@ async function cargar(){
  }
  lista.append(li);}
 }
-const actualizar=()=>cargar().catch(e=>{lista.replaceChildren();estado.textContent=e.message;});
+const actualizar=()=>cargar().catch(e=>{lista.replaceChildren();estado.textContent=e.message;document.getElementById('cola-anterior').parentElement.hidden=true;});
 form.onsubmit=e=>{e.preventDefault();pagina=1;actualizar();};
 document.getElementById('cola-anterior').onclick=()=>{pagina--;actualizar();};document.getElementById('cola-siguiente').onclick=()=>{pagina++;actualizar();};
-function iniciar(u){turno++;lista.replaceChildren();if(u?.estado==='activo'&&u.roles.includes('docente'))actualizar();else estado.textContent='Necesitas permiso docente activo.';}
+function iniciar(u){turno++;lista.replaceChildren();if(u?.estado==='activo'&&u.roles.includes('docente'))actualizar();else{estado.textContent='Necesitas permiso docente activo.';document.getElementById('cola-anterior').parentElement.hidden=true;}}
 iniciar(await listo);document.addEventListener('aula:sesion',e=>iniciar(e.detail));
