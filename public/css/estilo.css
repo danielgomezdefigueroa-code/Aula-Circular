@@ -633,6 +633,8 @@ h2 { margin: 24px 0 12px; }
   padding: 0;
   margin-top: 1rem;
 }
+/* Separación entre el bloque anterior y el título de cada lista. */
+#seccion-operaciones > h3 { margin: 1.5rem 0 0; }
 .lista-historial li {
   background: white;
   border: 1px solid #d0dcd4;
@@ -640,6 +642,7 @@ h2 { margin: 24px 0 12px; }
   border-radius: 8px;
   padding: 12px;
   margin-bottom: 8px;
+  overflow-wrap: anywhere;
 }
 
 /* Filtro del historial: el select nativo no hereda el estilo de los
@@ -1481,7 +1484,9 @@ input[type="checkbox"] {
   gap: 10px;
 }
 
-.manual-acciones a {
+/* Enlaces que se presentan como botón (manuales, volver al resumen).
+   Los <button> ya toman radio y padding de la regla base. */
+a.boton-sec {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1511,7 +1516,6 @@ input[type="checkbox"] {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
-
 .perfil-manuales[hidden],
 .manual-card[hidden] {
   display: none;

@@ -181,11 +181,12 @@ function limpiarPanel() {
   panelMensaje.textContent = '';
 }
 
-function textoResumen(total, pendientes, acciones, singular, plural) {
+function textoResumen(total, pendientes, acciones, singular, plural, mostrados = total) {
   if (!total) return 'Sin ' + plural + '.';
   const partes = [total + ' ' + (total === 1 ? singular : plural)];
   if (pendientes) partes.push(pendientes + (pendientes === 1 ? ' pendiente' : ' pendientes'));
   if (acciones) partes.push(acciones + (acciones === 1 ? ' requiere tu acción' : ' requieren tu acción'));
+  if (mostrados < total) partes.push('mostrando ' + mostrados);
   return partes.join(' · ');
 }
 
@@ -247,19 +248,19 @@ function renderPanel(cuerpo) {
 
   resumenesPanel.publicaciones.textContent = textoResumen(
     cuentaPublicaciones.total, cuentaPublicaciones.pendientes, cuentaPublicaciones.acciones,
-    'publicación', 'publicaciones'
+    'publicación', 'publicaciones', publicaciones.length
   );
   resumenesPanel.solicitudes.textContent = textoResumen(
     cuentaSolicitudes.total, cuentaSolicitudes.pendientes, cuentaSolicitudes.acciones,
-    'solicitud', 'solicitudes'
+    'solicitud', 'solicitudes', solicitudes.length
   );
   resumenesPanel.prestamos.textContent = textoResumen(
     cuentaPrestamos.total, cuentaPrestamos.pendientes, cuentaPrestamos.acciones,
-    'operación', 'operaciones'
+    'operación', 'operaciones', prestamos.length
   );
   resumenesPanel.avisos.textContent = textoResumen(
     cuentaAvisos.total, cuentaAvisos.pendientes, cuentaAvisos.acciones,
-    'aviso', 'avisos'
+    'aviso', 'avisos', avisos.length
   );
 
   listasPanel.publicaciones.replaceChildren();
