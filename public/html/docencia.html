@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aula Circular · Validación docente</title>
+  <title>Panel docente · Aula Circular</title>
   <link rel="stylesheet" href="../css/estilo.css">
   <link rel="icon" type="image/x-icon" href="../img/favicon.ico">
   <link rel="icon" type="image/png" sizes="64x64" href="../img/favicon.png">
@@ -47,12 +47,12 @@
           <button type="button" id="cambios-siguiente" class="boton-sec" disabled>Siguiente</button>
         </div>
       </section>
-      <section class="seccion area"><h2>Anuncios enviados a revisión</h2><p id="estado-revision" role="status"></p><ul id="cola-anuncios" class="tarjeta-grid"></ul><button id="revision-anterior" disabled>Anterior</button><span id="revision-pagina">Página 1</span><button id="revision-siguiente">Siguiente</button></section>
+      <section class="seccion area"><h2>Anuncios enviados a revisión</h2><p id="estado-revision" role="status"></p><ul id="cola-anuncios" class="tarjeta-grid"></ul><div class="paginacion"><button type="button" id="revision-anterior" class="boton-sec" disabled>Anterior</button><span id="revision-pagina" aria-live="polite">Página 1</span><button type="button" id="revision-siguiente" class="boton-sec" disabled>Siguiente</button></div></section>
       <section class="seccion area" aria-labelledby="titulo-cola"><h2 id="titulo-cola">Cola de circulación</h2>
       <p>Consulta solicitudes y operaciones pendientes. Las acciones se confirman en la pantalla de su modalidad.</p>
       <form id="filtros-cola"><label>Modalidad <select name="modalidad"><option value="">Todas</option><option value="prestamo">Préstamos</option><option value="cesion">Cesiones</option><option value="intercambio">Intercambios</option></select></label>
       <label>Estado <select name="estado"><option value="">Todos</option><option value="pendiente">Pendiente</option><option value="propuesta">Propuesta</option><option value="reservada">Reservada</option><option value="prestada">Prestada</option></select></label><button>Consultar</button></form>
-      <p id="estado-cola" role="status"></p><ul id="cola-circulacion" class="tarjeta-grid"></ul><button id="cola-anterior" disabled>Anterior</button><button id="cola-siguiente" disabled>Siguiente</button></section>
+      <p id="estado-cola" role="status"></p><ul id="cola-circulacion" class="tarjeta-grid"></ul><div class="paginacion"><button type="button" id="cola-anterior" class="boton-sec" disabled>Anterior</button><button type="button" id="cola-siguiente" class="boton-sec" disabled>Siguiente</button></div></section>
     </main>
 
     <footer class="pie">

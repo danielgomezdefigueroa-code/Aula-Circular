@@ -1190,6 +1190,29 @@ main h2 {
   margin-bottom: .35rem;
 }
 
+/* Cola de circulación del panel docente.
+   Cada tarjeta apila enlace, campos y botones; si no, el enlace y la
+   etiqueta del motivo se pintan en la misma línea. */
+#cola-circulacion .tarjeta {
+  display: grid;
+  gap: .5rem;
+  align-content: start;
+}
+
+#cola-circulacion .tarjeta > * {
+  margin: 0;
+}
+
+#cola-circulacion .tarjeta label {
+  display: grid;
+  gap: .35rem;
+}
+
+#cola-circulacion .tarjeta input {
+  min-width: 0;
+  width: 100%;
+}
+
 /* Filtros de búsqueda */
 
 .filtros-lab,

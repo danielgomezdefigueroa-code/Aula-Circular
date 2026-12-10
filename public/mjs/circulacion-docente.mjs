@@ -1,4 +1,5 @@
 import {listo,pedir,enviar,leerJson} from './shell.mjs';
+const ACCION={revisar:'pendiente de revisión',asignar:'pendiente de adjudicar',entregar:'pendiente de entrega',devolver:'pendiente de devolución'},TIPO={prestamo:'Préstamo',cesion:'Cesión',intercambio:'Intercambio'};
 const lista=document.getElementById('cola-circulacion'),estado=document.getElementById('estado-cola'),form=document.getElementById('filtros-cola');
 let pagina=1,turno=0;
 async function cargar(){
@@ -8,7 +9,7 @@ async function cargar(){
  estado.textContent=b.total+' pendientes · Página '+pagina;
  document.getElementById('cola-anterior').disabled=pagina===1;document.getElementById('cola-siguiente').disabled=pagina*10>=b.total;
  for(const x of b.datos){const li=document.createElement('li'),h=document.createElement('h3'),p=document.createElement('p'),a=document.createElement('a');li.className='tarjeta';
- h.textContent=x.accion+' · '+x.modalidad+' #'+x.id;p.textContent=x.materiales.map(m=>m.titulo).join(' / ')+' · '+x.estado+(x.faltan.length?' · '+x.faltan.join('; '):'');
+ h.textContent=TIPO[x.modalidad]+' #'+x.id+' · '+ACCION[x.accion];p.textContent=x.materiales.map(m=>m.titulo).join(' / ')+' · '+x.estado+(x.faltan.length?' · '+x.faltan.join('; '):'');
  a.href=x.accion==='revisar'?'#cola-anuncios':x.modalidad==='prestamo'?'#titulo-cola':x.modalidad==='intercambio'?'intercambios.html':'cesiones.html';a.textContent=x.modalidad==='prestamo'?'Gestión del préstamo en esta tarjeta':'Abrir gestión';li.append(h,p,a);
  if(x.modalidad==='prestamo'){
   const label=document.createElement('label'),texto=document.createElement('input');texto.maxLength=500;label.textContent='Motivo o conservación ';label.append(texto);li.append(label);

@@ -174,7 +174,7 @@ function insertarEnlaceDocencia() {
   enlace.className = 'nav-link';
   enlace.dataset.area = 'docencia';
   enlace.dataset.rol = 'docente';
-  enlace.textContent = 'Validación';
+  enlace.textContent = 'Panel docente';
   menu.append(enlace);
 }
 
