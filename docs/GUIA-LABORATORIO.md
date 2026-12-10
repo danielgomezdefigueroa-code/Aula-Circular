@@ -2,7 +2,7 @@
 
 ## Qué hace y dónde está cada parte
 
-El navegador carga `public/index.html`, que redirige a `public/html/index.html`. La portada y las páginas de área consultan las APIs de catálogo; las páginas de producto viven en `public/html/` y cargan módulos de `public/mjs/`. La demo de la API vive en `public/laboratorio/index.html` y `public/laboratorio/catalogo.mjs`: solicita `/api/recursos-demo`. `src/app.mjs` arranca Express y monta la aplicación de `src/app.mjs`; las rutas de catálogo de `src/catalogo.mjs` y la demo consultan PostgreSQL mediante `pg` y devuelven JSON. El cliente crea las tarjetas con ese resultado.
+El navegador carga `public/html/index.html` al entrar en `http://127.0.0.1:3000/`. La portada y las páginas de área consultan las APIs de catálogo; las páginas de producto viven en `public/html/` y cargan módulos de `public/mjs/`. La demo de la API vive en `public/laboratorio/index.html` y `public/laboratorio/catalogo.mjs`: solicita `/api/recursos-demo`. `src/app.mjs` es la única entrada: arranca Express, configura sesiones, CSRF y estáticos, y monta los routers de `src/`. Los módulos de catálogo y la demo consultan PostgreSQL mediante `pg` y devuelven JSON. El cliente crea las tarjetas con ese resultado.
 
 | Archivo | Responsabilidad |
 | --- | --- |
@@ -11,7 +11,6 @@ El navegador carga `public/index.html`, que redirige a `public/html/index.html`.
 | src/catalogo.mjs | Rutas de lectura `/api/biblioteca` y `/api/documentacion`, con búsqueda, filtros y paginación |
 | src/anuncios.mjs | Rutas y reglas de anuncios propios y publicados, con filtros en `/api/libros` |
 | src/docencia.mjs | Validación docente de cuentas |
-| public/index.html | Puerta de entrada: redirige a `html/index.html` |
 | public/html/*.html | Páginas de producto: login, inicio, áreas y Mi espacio |
 | public/mjs/shell.mjs | Sesión, menú por permisos, CSRF y cierre de sesión |
 | public/mjs/login.mjs | Acceso, registro y estados de cuenta |
@@ -26,7 +25,7 @@ El navegador carga `public/index.html`, que redirige a `public/html/index.html`.
 | public/laboratorio/index.html | Demo del catálogo conectado a `/api/recursos-demo` |
 | public/laboratorio/catalogo.mjs | Búsqueda, peticiones y presentación de la demo |
 | sql/001_laboratorio.sql | Datos de demo, inventario, anuncios y metadatos documentales en borrador; ejecutar después de migrar |
-| sql/005_documentos.sql | Documentos, archivos y versiones; listado en `/api/documentacion` y descarga pendiente |
+| sql/migraciones/005_documentos.sql | Documentos, archivos y versiones; listado en `/api/documentacion` y descarga |
 | .env.example | Plantilla; deja `SESSION_SECRET` vacío y ejecuta `npm.cmd run preparar` |
 | .gitignore | Excluye `.env`, dependencias, archivos privados y `.docente-local.json` |
 | package.json | Dependencias y comandos npm |
@@ -38,7 +37,7 @@ El navegador carga `public/index.html`, que redirige a `public/html/index.html`.
 
 Usar Node.js 24 y PostgreSQL 17. En la sesión de Fede se comprobaron Node 24.21.0, npm 11.19.0 y PostgreSQL 17.11. Los archivos adjuntos fijan Express 5.2.1 y pg 8.23.1. Cada integrante debe registrar sus propias versiones.
 
-> **Revisión del 2026-10-22.** La instancia local revisada usa Node 24.22.0, npm 11.19.1, PostgreSQL 18.6 y la base `aula_prueba_catalogo`. El proyecto sigue fijando PostgreSQL 17; no se ha decidido cambiar ese requisito. No mezclar versiones ni nombres de base entre esta guía, `.env.example` y `.env`. El estado completo está en [REVISION-2026-10-22.md](REVISION-2026-10-22.md).
+> **Versiones.** El proyecto fija Node 24 y PostgreSQL 17. Otras versiones instaladas (Node 24.22, PostgreSQL 18) funcionan en local, pero no se ha decidido cambiar el requisito. No mezclar nombres de base entre esta guía, `.env.example` y `.env`: los tres usan `aula_circular`.
 
 Los siguientes comandos son para Windows PowerShell. Usar `npm.cmd` evita problemas con npm.ps1 sin modificar la política global de scripts.
 
@@ -50,16 +49,14 @@ Esta guía y `.env.example` usan `aula_circular`. Si tu `.env` local apunta a ot
 2. Usa el mismo nombre en `CREATE DATABASE`, `PGDATABASE` y `psql -d`.
 3. No renombres ni borres la base actual sin copia y autorización.
 
-El detalle y las decisiones pendientes están en [REVISION-2026-10-22.md](REVISION-2026-10-22.md).
-
-Los ejemplos usan `aula_circular`; si prefieres otro nombre, cámbialo en los tres sitios.
+Los ejemplos usan `aula_circular`; si prefieres otro nombre, cámbialo en los tres sitios y en `.env`.
 
 ## Preparación en un ordenador nuevo
 
 Clonar la rama y entrar en el proyecto:
 
 ```powershell
-git clone --branch sprint1-servidor-y-datos --single-branch https://github.com/danielgomezdefigueroa-code/Aula-Circular.git
+git clone https://github.com/danielgomezdefigueroa-code/Aula-Circular.git
 Set-Location Aula-Circular
 npm.cmd ci
 ```
@@ -118,7 +115,7 @@ npm.cmd run preparar
 npm.cmd run migrar
 ```
 
-Esperado: se aplican `002_cuentas.sql`, `003_validacion_docente.sql`, `004_anuncios.sql` y `005_documentos.sql`.
+Esperado: se aplican todas las migraciones de `sql/migraciones/`, de `002_cuentas.sql` a `014_aviso_leido.sql`. Las ya aplicadas se omiten.
 
 Después, cargar los datos ficticios de demo, inventario, anuncios y metadatos documentales en borrador:
 
@@ -135,7 +132,7 @@ Esperado: `CREATE TABLE`, `INSERT 0 4` y los datos del inventario y anuncios. El
 npm.cmd run dev
 ```
 
-Abrir http://127.0.0.1:3000 y mantener la terminal abierta. La entrada redirige a `html/index.html`; el acceso está en `http://127.0.0.1:3000/html/login.html`. `dev` vigila cambios del código; `npm.cmd run start` arranca sin vigilancia. Reiniciar manualmente si cambia .env. Ctrl+C detiene el servidor.
+Abrir http://127.0.0.1:3000 y mantener la terminal abierta. Sirve `html/index.html`; el acceso está en `http://127.0.0.1:3000/html/login.html`. `dev` vigila cambios del código; `npm.cmd run start` arranca sin vigilancia. Reiniciar manualmente si cambia .env. Ctrl+C detiene el servidor.
 
 El servidor escucha solo en 127.0.0.1: no publica la aplicación para otros ordenadores.
 
@@ -169,6 +166,8 @@ Rutas de la aplicación organizada:
 | /html/index.html | Inicio y catálogo de las tres áreas |
 | /html/biblioteca.html | Catálogo de recursos de Biblioteca |
 | /html/libros.html | Anuncios publicados |
+| /html/cesiones.html | Cesiones: solicitudes, asignación, entrega y cancelación |
+| /html/intercambios.html | Propuestas de intercambio entre alumnado |
 | /html/documentacion.html | Documentos y versiones |
 | /html/mi-espacio.html | Perfil, cierre de sesión, resumen de publicaciones, solicitudes, préstamos y avisos propios, y gestión de anuncios |
 | /html/docencia.html | Validación de cuentas (solo docencia activa) |
@@ -203,11 +202,9 @@ Para copia limpia, clonar en una carpeta nueva, ejecutar npm.cmd ci, preparar .e
 
 Las pruebas automáticas del proyecto utilizan PostgreSQL y peticiones HTTP reales. Crean esquemas temporales `aula_test_...`, necesitan permisos para crear esquemas y no deben vaciar las tablas de trabajo. Si PostgreSQL no está disponible, pueden fallar con `ECONNREFUSED 127.0.0.1:5432`.
 
-Durante la integración se están consolidando las pruebas procedentes de los directorios `tests/` y `pruebas/`, conservando las comprobaciones de cuentas, anuncios, cesiones, documentos y las funcionalidades añadidas por los distintos equipos. El comando `npm.cmd test` deberá revisarse para que ejecute la suite consolidada desde las rutas definitivas.
+`npm.cmd test` ejecuta los `tests/*.test.mjs` con el runner de Node (concurrencia 1) y necesita PostgreSQL. Cubre cuentas, autenticación, anuncios, cesiones, préstamos, intercambios, documentos, versiones, catálogo y disponibilidad. `tests/registro-postgres.mjs` y `tests_Alberto/` no forman parte de la suite.
 
-Como antecedentes, en la rama original se documentaron 17 pruebas superadas el 22 de octubre de 2026 y, en la rama de Interfaz, 23 pruebas superadas el 4 de noviembre de 2026. Estos resultados corresponden a ejecuciones anteriores y no acreditan todavía el funcionamiento de la versión integrada.
-
-Una vez completada la fusión, será necesario ejecutar las pruebas automáticas y las comprobaciones manuales de la interfaz, documentando los resultados reales de la integración.
+Los resultados de pruebas anteriores no acreditan la versión integrada: ejecuta la suite y registra la fecha y el resultado reales.
 ## Decisiones del código
 
 - Pool reutiliza hasta cinco conexiones y limita la espera de conexión a tres segundos.
@@ -233,12 +230,31 @@ Una vez completada la fusión, será necesario ejecutar las pruebas automáticas
 | EADDRINUSE | Otro servidor ocupa PORT |
 | Página abierta como file:// | Abrir la dirección HTTP |
 
-## Revisión y cambios pendientes
+## Decisiones pendientes
 
-El estado comprobado el 2026-10-22, los riesgos y los cambios recomendados que aún no se han aplicado están en [REVISION-2026-10-22.md](REVISION-2026-10-22.md).
+- **Versión de PostgreSQL.** El stack fija 17. Usar 18 requiere validación y decisión de la Dirección técnica.
+- **Código legado.** `src/auth.mjs`, `src/seguridad.mjs`, `src/cuentas/*` y `src/biblioteca/rutas.mjs` no se montan en `src/app.mjs`, pero algunas pruebas los usan. Decidir si se retiran junto con sus pruebas o se archivan.
 
 ## Evidencias y colaboración
 
-Guardar versiones reales, salud, catálogo, filtro y resultados de pruebas realizadas. Anotar quién ejecutó cada tarea; no atribuir pruebas sin evidencia. Fede preparó el laboratorio según la sesión compartida; completar el reparto del resto del equipo con su trabajo real.
+Guardar versiones reales, salud, catálogo, filtro y resultados de pruebas realizadas. Anotar quién ejecutó cada tarea; no atribuir pruebas sin evidencia.
 
-Estos comentarios no cambian la lógica de la aplicación. Para incorporar la documentación, copiar los archivos sobre la copia local del repositorio, conservar .git y .env propios, revisar git diff y publicar una rama de documentación para revisión. Este paquete no modifica GitHub por sí solo.
+## Integración de pruebas y ensayos de Federico
+
+La [revisión de servidor y datos](INTEGRACION-SERVIDOR-DATOS-FEDE.md) identifica
+los cambios recuperados de SP3, SP5, SP6 y SP7 y cómo ejecutar sus pruebas
+contra la aplicación actual. Las bitácoras de [SP8](SP8-COPIAS-RESTAURACION-FEDE.md),
+[SP9](SP9-DESPLIEGUE-SEGURO-FEDE.md) y [SP10](SP10-CONTINUIDAD-FEDE.md)
+detallan los ensayos locales y las dependencias privadas de los respaldos.
+
+## Integración de administración, cambios de curso e historial
+
+La versión conjunta añade las migraciones 015–017. Antes de arrancarla sobre una
+base existente, detener el servidor y ejecutar `npm.cmd run migrar`. En copias
+históricas de SP8/SP10, comparar primero la restauración con su manifiesto y migrar
+después. Ver [procedencia, actualización y pruebas](INTEGRACION-SERVIDOR-DATOS-DANIEL.md).
+
+El panel docente reúne validación, cambios de curso, moderación y cola de circulación.
+La administración de cuentas, cursos y categorías tiene su propio enlace para admin.
+`npm.cmd run admin:local` crea una cuenta nueva únicamente en el laboratorio local;
+sus credenciales quedan en `.admin-local.json`, excluido de Git.

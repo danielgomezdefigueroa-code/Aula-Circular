@@ -33,6 +33,6 @@ Cancelar conserva operación e historial; solicitudes adjudicadas/rechazadas man
 
 La suite verifica API y persistencia. La vista de Mi espacio se comprobó funcionalmente en un navegador local con datos ficticios, sin revisión visual formal. No se ha subido el PDF a FCTconecta ni existe revisión del Team Leader. No se atribuyen horas ni contribuciones a dos estudiantes sin confirmación: la implementación, las pruebas y el informe se han realizado con asistencia de Codex. Cada integrante debe declarar su aportación real y recibir la revisión docente.
 
-Integración Git: basada en interfaz-y-accesibilidad (dbce7ef); conserva public/html, public/mjs y los catálogos existentes. La migración se numera 006 para continuar después de 005_documentos. La rama codex/sprint3-prestamos utiliza otra base de servidor y aún requiere integración independiente.
+Integración Git: basada en interfaz-y-accesibilidad (dbce7ef); conserva public/html, public/mjs y los catálogos existentes. La migración se numera 006 para continuar después de 005_documentos. Los préstamos ya están integrados en `src/app.mjs` (rutas `src/prestamos/rutas.mjs`) y el código de intercambios en `src/intercambios/rutas.mjs`.
 
 Tras integrar las carpetas actuales se ejecutaron además tests/auth.test.mjs: 38 comprobaciones correctas en total. El migrador reconoce la antigua 005_cesiones local y actualiza su nombre solo si coincide el hash.

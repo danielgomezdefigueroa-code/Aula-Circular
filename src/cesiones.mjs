@@ -27,8 +27,8 @@ export function rutasCesiones(pool,sesion,activa){
  async function cuentas(c,ids){const u=await c.query('SELECT id,estado FROM usuario WHERE id=ANY($1::integer[]) ORDER BY id FOR SHARE',[ids]);if(ids.some(id=>!u.rows.some(x=>x.id===id&&x.estado==='activo')))throw fallo(409,'PARTICIPANTE_NO_ACTIVO');}
  async function aviso(c,destino,mensaje,op=null){await c.query('INSERT INTO aviso(destinatario_id,mensaje,operacion_id) VALUES($1,$2,$3)',[destino,mensaje,op]);}
 async function marcarAvisoLeido(c,avisoId,usuarioId){
-  const r=await c.query('UPDATE aviso SET leido=true WHERE id=$1 AND destinatario_id=$2 RETURNING id',[avisoId,usuarioId]);
-  return r.rowCount>0;
+  const r=await c.query('UPDATE aviso SET leido=true,leido_en=COALESCE(leido_en,now()) WHERE id=$1 AND destinatario_id=$2 RETURNING id,leido,leido_en',[avisoId,usuarioId]);
+  return r.rows[0];
 }
  r.get('/gestion/anuncios',docente,ruta(async(req,res)=>{const p=pagina(req);res.json({datos:(await pool.query(`SELECT a.*,r.titulo,r.edicion,r.asignatura,r.curso_id,e.conservacion,e.codigo FROM anuncio a JOIN ejemplar e ON e.id=a.ejemplar_id JOIN recurso r ON r.id=e.recurso_id WHERE a.estado_revision='pendiente' ORDER BY a.id LIMIT $1 OFFSET $2`,p)).rows});}));
  r.post('/gestion/anuncios/:id/revision',docente,ruta(async(req,res)=>{
@@ -50,7 +50,7 @@ async function marcarAvisoLeido(c,avisoId,usuarioId){
    const solicitudes=await c.query("UPDATE solicitud SET estado=CASE WHEN id=$1 THEN 'adjudicada' ELSE 'rechazada' END WHERE ejemplar_id=$2 AND estado='pendiente' RETURNING *",[id,e.id]);for(const otra of solicitudes.rows)await aviso(c,otra.solicitante_id,'Solicitud '+otra.estado,op.id);
    await aviso(c,e.propietario_usuario_id,'Cesión reservada',op.id);await c.query("INSERT INTO evento_operacion(operacion_id,actor_id,accion,motivo) VALUES($1,$2,'asignar',$3)",[op.id,req.usuario.id,motivo.trim()]);return op;});res.status(201).json({datos});
  }));
- r.get('/operaciones',ruta(async(req,res)=>{const p=pagina(req);res.json({datos:(await pool.query(`SELECT o.*,i.ejemplar_id,i.origen_usuario_id,i.destino_usuario_id,r.titulo FROM operacion o JOIN operacion_item i ON i.operacion_id=o.id JOIN ejemplar e ON e.id=i.ejemplar_id JOIN recurso r ON r.id=e.recurso_id WHERE o.tipo='cesion' AND ($1 OR i.origen_usuario_id=$2 OR i.destino_usuario_id=$2) ORDER BY o.id DESC LIMIT $3 OFFSET $4`,[req.usuario.roles.includes('docente'),req.usuario.id,...p])).rows});}));
+ r.get('/operaciones',ruta(async(req,res)=>{const p=pagina(req);res.json({datos:(await pool.query(`SELECT o.*,i.ejemplar_id,i.origen_usuario_id,i.destino_usuario_id,r.titulo,uo.alias AS origen_alias,ud.alias AS destino_alias FROM operacion o JOIN operacion_item i ON i.operacion_id=o.id JOIN ejemplar e ON e.id=i.ejemplar_id JOIN recurso r ON r.id=e.recurso_id LEFT JOIN usuario uo ON uo.id=i.origen_usuario_id LEFT JOIN usuario ud ON ud.id=i.destino_usuario_id WHERE o.tipo='cesion' AND ($1 OR i.origen_usuario_id=$2 OR i.destino_usuario_id=$2) ORDER BY o.id DESC LIMIT $3 OFFSET $4`,[req.usuario.roles.includes('docente'),req.usuario.id,...p])).rows});}));
  for(const accion of ['entregar','cancelar'])r.post(`/gestion/operaciones/:id/${accion}`,docente,ruta(async(req,res)=>{cuerpo(req,accion==='cancelar'?['motivo']:[]);const id=Number(req.params.id);if(!idValido(id)||(accion==='cancelar'&&(typeof req.body.motivo!=='string'||!req.body.motivo.trim()||req.body.motivo.length>1000)))throw fallo(422,'DATOS_INVALIDOS');
   // Las rutas son comunes: cada tipo utiliza su propio servicio.
   const referencia = (
@@ -82,13 +82,21 @@ async function marcarAvisoLeido(c,avisoId,usuarioId){
    if(accion==='entregar'){await cuentas(c,[i.origen_usuario_id,i.destino_usuario_id]);await comprobarRecepcionMaterial(c,i.destino_usuario_id,e.recurso_id);await c.query("UPDATE ejemplar SET estado_servicio='retirado' WHERE id=$1",[e.id]);await c.query("UPDATE anuncio SET estado_revision='retirado',version=version+1,actualizada_en=now() WHERE id=$1",[a.id]);await c.query("INSERT INTO evento_anuncio(anuncio_id,actor_id,accion,estado_anterior,estado_nuevo) VALUES($1,$2,'cesion_completada',$3,'retirado')",[a.id,req.usuario.id,a.estado_revision]);}
    const estado=accion==='entregar'?'completada':'cancelada';const actual=(await c.query(`UPDATE operacion SET estado=$1,cerrada_en=now(),entregada_en=CASE WHEN $1='completada' THEN now() ELSE entregada_en END WHERE id=$2 RETURNING *`,[estado,id])).rows[0];await c.query('DELETE FROM reserva_activa WHERE operacion_id=$1',[id]);await c.query('INSERT INTO evento_operacion(operacion_id,actor_id,accion,motivo) VALUES($1,$2,$3,$4)',[id,req.usuario.id,accion,req.body.motivo?.trim()??'']);for(const u of [i.origen_usuario_id,i.destino_usuario_id])await aviso(c,u,'Cesión '+estado,id);return actual;});res.json({datos});
  }));
- r.get('/avisos',ruta(async(req,res)=>{const p=pagina(req);res.json({datos:(await pool.query('SELECT * FROM aviso WHERE destinatario_id=$1 ORDER BY id DESC LIMIT $2 OFFSET $3',[req.usuario.id,...p])).rows});}));
+ r.get('/avisos',ruta(async(req,res)=>{const p=pagina(req);res.json({datos:(await pool.query('SELECT * FROM aviso WHERE destinatario_id=$1 ORDER BY creado_en DESC,id DESC LIMIT $2 OFFSET $3',[req.usuario.id,...p])).rows});}));
   // Marca leído un aviso propio. No toca la operación: solo el estado de lectura.
   r.post('/avisos/:id/leido',ruta(async(req,res)=>{
     cuerpo(req,[]);const id=Number(req.params.id);
     if(!idValido(id))throw fallo(422,'ID_INVALIDO');
-    if(!await marcarAvisoLeido(pool,id,req.usuario.id))throw fallo(404,'AVISO_NO_DISPONIBLE');
-    res.json({datos:{id,leido:true}});
+    const c=await pool.connect();
+    try {
+      await c.query('BEGIN');
+      const actor=(await c.query('SELECT estado,auth_version FROM usuario WHERE id=$1 FOR SHARE',[req.usuario.id])).rows[0];
+      if(!actor||actor.auth_version!==req.session.authVersion)throw fallo(401,'SESION_CADUCADA');
+      if(actor.estado!=='activo')throw fallo(403,'PERMISO_INSUFICIENTE');
+      const datos=await marcarAvisoLeido(c,id,req.usuario.id);
+      if(!datos)throw fallo(404,'AVISO_NO_DISPONIBLE');
+      await c.query('COMMIT');res.json({datos});
+    }catch(error){await c.query('ROLLBACK');throw error;}finally{c.release();}
   }));
  return r;
 }

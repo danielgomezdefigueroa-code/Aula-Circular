@@ -1,6 +1,21 @@
 import pg from 'pg';
 import { readFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+
+const normalizarSQL = sql => sql.replace(/\r\n/g, "\n");
+
+const calcularHash = sql =>
+  createHash("sha256").update(sql).digest("hex");
+
+const hashCompatible = (sql, hash) => {
+  const lf = normalizarSQL(sql);
+  const crlf = lf.replace(/\n/g, "\r\n");
+
+  return [sql, lf, crlf].some(
+    contenido => calcularHash(contenido) === hash
+  );
+};
+
 const pool = new pg.Pool({ max: 1, connectionTimeoutMillis: 3000 });
 const cliente = await pool.connect();
 try {
@@ -13,17 +28,17 @@ try {
   const cesionesAnterior = await cliente.query("SELECT hash FROM migracion WHERE nombre='005_cesiones.sql'");
   if (cesionesAnterior.rowCount) {
     const contenido = await readFile(new URL('006_cesiones.sql', carpeta),'utf8');
-    if (cesionesAnterior.rows[0].hash !== createHash('sha256').update(contenido).digest('hex')) {
+    if (!hashCompatible(contenido, cesionesAnterior.rows[0].hash)) {
       throw new Error('La migración antigua de cesiones no coincide con 006_cesiones.sql');
     }
     await cliente.query("UPDATE migracion SET nombre='006_cesiones.sql' WHERE nombre='005_cesiones.sql'");
   }
   for (const nombre of (await readdir(carpeta)).filter(n => n.endsWith('.sql')).sort()) {
     const sql = await readFile(new URL(nombre, carpeta),'utf8');
-    const hash = createHash('sha256').update(sql).digest('hex');
+    const hash = calcularHash(normalizarSQL(sql));
     const anterior = await cliente.query('SELECT hash FROM migracion WHERE nombre=$1',[nombre]);
     if (anterior.rowCount) {
-      if (anterior.rows[0].hash !== hash) throw new Error(`Migración aplicada modificada: ${nombre}`);
+      if (!hashCompatible(sql, anterior.rows[0].hash)) throw new Error(`Migración aplicada modificada: ${nombre}`);
       continue;
     }
     await cliente.query(sql);

@@ -428,6 +428,7 @@ h2 { margin: 24px 0 12px; }
 .form-datos {
   display: block;
   max-width: 44rem;
+  margin-inline: auto;
   background: white;
   border: 1px solid #d0dcd4;
   border-radius: 12px;
@@ -547,7 +548,7 @@ h2 { margin: 24px 0 12px; }
 
 .panel-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   margin-top: 1rem;
 }
@@ -686,6 +687,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .aviso-cuenta p + p { margin-top: 8px; }
 
 .area { min-height: 0; }
+.area li { overflow-wrap: anywhere; }
 
 /* --- Pie común ---
     Pie compartido por todas las páginas: mismo ancho que el
@@ -1304,6 +1306,9 @@ input[type="checkbox"] {
   .tarjeta-grid {
     gap: 1rem;
   }
+  .panel-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
   .filtros-lab,
   .filtros-catalogo {
@@ -1346,5 +1351,85 @@ input[type="checkbox"] {
   .tarjeta,
   .nav-link {
     transition: none;
+  }
+}
+
+/* =========================================
+   Manuales de usuario - Mi espacio
+   ========================================= */
+
+.perfil-manuales {
+  width: 100%;
+  grid-column: 1 / -1;
+  box-sizing: border-box;
+  margin-top: 12px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.perfil-manuales h3 {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.manual-card {
+  padding: 18px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 12px;
+  background: rgba(128, 128, 128, 0.04);
+}
+
+.manual-card h4 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.manual-card p {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.manual-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.manual-acciones a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 10px 16px;
+  text-decoration: none;
+  text-align: center;
+}
+
+.manual-acciones a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.perfil-manuales[hidden],
+.manual-card[hidden] {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .manual-card {
+    padding: 14px;
+  }
+
+  .manual-acciones {
+    flex-direction: column;
+  }
+
+  .manual-acciones a {
+    width: 100%;
   }
 }

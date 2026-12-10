@@ -2,7 +2,7 @@
 
 Se añade la base de cuentas que usan la validación docente y los anuncios. El registro crea una cuenta pendiente con rol alumno. El navegador no elige roles ni confirma cursos. Una cuenta pendiente puede iniciar sesión y consultar su perfil, pero no entrar en Biblioteca.
 
-> **Revisión del 2026-10-22.** No uses el marcador de `SESSION_SECRET`: ejecuta `npm.cmd run preparar`. `.docente-local.json` ya está incluido en `.gitignore`. El estado completo está en [REVISION-2026-10-22.md](REVISION-2026-10-22.md).
+> **Revisión del 2026-10-22.** No uses el marcador de `SESSION_SECRET`: ejecuta `npm.cmd run preparar`. `.docente-local.json` ya está incluido en `.gitignore`.
 
 ## Arranque en Windows
 
@@ -22,7 +22,7 @@ En `.env.example`, SESSION_SECRET es una indicación, no una clave válida para 
 
 Registra una cuenta inventada eligiendo uno de los cursos de ensayo DAW1/DAW2. Usa una frase de 15 a 128 caracteres. Inicia sesión con ella y abre `/html/mi-espacio.html`: el perfil debe indicar pendiente y curso confirmado pendiente de confirmación. Cierra sesión: el perfil deja de mostrarse. Conservar los resultados sin contraseñas, cookies ni token CSRF.
 
-`npm.cmd test` prueba registro, aislamiento entre sesiones, CSRF, regeneración de sesión, protección de cuenta pendiente/suspendida, lectura actual de estado, revocación por auth_version y logout. Usa un esquema PostgreSQL temporal `aula_test_...`, no vacía tablas de trabajo y elimina solo ese esquema al terminar. Necesita permiso de crear esquemas en la base configurada. Los límites de intentos se desactivan exclusivamente en esta prueba de integración para poder repetirla. En la revisión local del 2026-10-22 pasaron 17 de 17. `tests/` es legado y no forma parte de la suite.
+`npm.cmd test` prueba registro, aislamiento entre sesiones, CSRF, regeneración de sesión, protección de cuenta pendiente/suspendida, lectura actual de estado, revocación por auth_version y logout. Usa un esquema PostgreSQL temporal `aula_test_...`, no vacía tablas de trabajo y elimina solo ese esquema al terminar. Necesita permiso de crear esquemas en la base configurada. Los límites de intentos se desactivan exclusivamente en esta prueba de integración para poder repetirla. En la revisión local del 22 de octubre de 2026 pasaron 17 de 17. `tests/` forma parte de la suite y `npm.cmd test` ejecuta los `tests/*.test.mjs` con el runner de Node.
 
 ## Qué contiene
 

@@ -21,7 +21,7 @@ cd Aula-Circular
 npm ci
 ```
 
-Durante la integración, utilizar la rama `integracion` una vez publicada. Cuando esté incorporada a `main`, bastará con clonar la rama principal.
+Durante la integración puede usarse la rama de trabajo acordada por el equipo. Cuando el trabajo esté en `main`, basta con clonar la rama principal.
 
 ### 3. Preparar PostgreSQL
 
@@ -36,7 +36,7 @@ Crear un usuario y una base de datos locales:
 ```sql
 CREATE ROLE aula_app LOGIN;
 \password aula_app
-CREATE DATABASE aula_circular_local OWNER aula_app;
+CREATE DATABASE aula_circular OWNER aula_app;
 ```
 
 Elegir una contraseña propia para `aula_app` y guardarla para el siguiente paso.
@@ -60,7 +60,7 @@ APP_ORIGIN=http://127.0.0.1:3000
 
 PGHOST=127.0.0.1
 PGPORT=5432
-PGDATABASE=aula_circular_local
+PGDATABASE=aula_circular
 PGUSER=aula_app
 PGPASSWORD=TU_CONTRASEÑA_LOCAL
 ```
@@ -84,7 +84,7 @@ npm run migrar
 Opcionalmente, cargar los recursos ficticios de demostración:
 
 ```bash
-psql -h 127.0.0.1 -U aula_app -d aula_circular_local -v ON_ERROR_STOP=1 -f sql/001_laboratorio.sql
+psql -h 127.0.0.1 -U aula_app -d aula_circular -v ON_ERROR_STOP=1 -f sql/001_laboratorio.sql
 ```
 
 También se puede crear una cuenta docente ficticia para realizar pruebas:
@@ -129,4 +129,4 @@ En Windows PowerShell, si existe un bloqueo de ejecución de `npm.ps1`, utilizar
 
 ### 📖 Más información
 
-Para consultar el funcionamiento técnico, las migraciones, las rutas API y la resolución de errores, revisar la [Guía del laboratorio](docs/GUIA-LABORATORIO.md).
+Para consultar el funcionamiento técnico, las migraciones, las rutas API y la resolución de errores, revisar la [Guía del laboratorio](GUIA-LABORATORIO.md).
