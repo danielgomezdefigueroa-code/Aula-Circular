@@ -1,0 +1,830 @@
+{
+  "recurso": [
+    {
+      "id": 1,
+      "origen": "alumno",
+      "tipo": "fisico",
+      "titulo": "Fundamentos de Sistemas de Bases de Datos",
+      "descripcion": "",
+      "curso_id": 1,
+      "asignatura": "Base de Datos",
+      "edicion": "2025",
+      "isbn": null,
+      "categoria_id": 4
+    },
+    {
+      "id": 2,
+      "origen": "centro",
+      "tipo": "fisico",
+      "titulo": "Calculadora científica",
+      "descripcion": "Recurso ficticio del centro para el inventario de laboratorio.",
+      "curso_id": 1,
+      "asignatura": "General",
+      "edicion": "2026",
+      "isbn": null,
+      "categoria_id": 1
+    },
+    {
+      "id": 3,
+      "origen": "centro",
+      "tipo": "fisico",
+      "titulo": "Kit de electrónica básica",
+      "descripcion": "Recurso ficticio del centro para el inventario de laboratorio.",
+      "curso_id": null,
+      "asignatura": "General",
+      "edicion": "2026",
+      "isbn": null,
+      "categoria_id": 1
+    },
+    {
+      "id": 4,
+      "origen": "centro",
+      "tipo": "fisico",
+      "titulo": "Manual de SQL",
+      "descripcion": "Recurso ficticio del centro para el inventario de laboratorio.",
+      "curso_id": 1,
+      "asignatura": "General",
+      "edicion": "2026",
+      "isbn": null,
+      "categoria_id": 1
+    },
+    {
+      "id": 5,
+      "origen": "centro",
+      "tipo": "fisico",
+      "titulo": "Kit de dibujo técnico",
+      "descripcion": "Recurso ficticio del centro para el inventario de laboratorio.",
+      "curso_id": 2,
+      "asignatura": "General",
+      "edicion": "2026",
+      "isbn": null,
+      "categoria_id": 1
+    },
+    {
+      "id": 6,
+      "origen": "centro",
+      "tipo": "fisico",
+      "titulo": "Introducción a PostgreSQL",
+      "descripcion": "Recurso ficticio del centro para el inventario de laboratorio.",
+      "curso_id": 1,
+      "asignatura": "General",
+      "edicion": "2026",
+      "isbn": "9780000000011",
+      "categoria_id": 1
+    },
+    {
+      "id": 7,
+      "origen": "centro",
+      "tipo": "fisico",
+      "titulo": "Guía práctica de desarrollo web",
+      "descripcion": "Recurso ficticio del centro para el inventario de laboratorio.",
+      "curso_id": 2,
+      "asignatura": "General",
+      "edicion": "2026",
+      "isbn": "9780000000028",
+      "categoria_id": 1
+    },
+    {
+      "id": 8,
+      "origen": "alumno",
+      "tipo": "fisico",
+      "titulo": "Fundamentos de programación",
+      "descripcion": "Libro ficticio aportado por el alumnado.",
+      "curso_id": 1,
+      "asignatura": "General",
+      "edicion": "2026",
+      "isbn": null,
+      "categoria_id": 4
+    },
+    {
+      "id": 9,
+      "origen": "alumno",
+      "tipo": "fisico",
+      "titulo": "Diseño de interfaces",
+      "descripcion": "Libro ficticio aportado por el alumnado.",
+      "curso_id": 2,
+      "asignatura": "General",
+      "edicion": "2026",
+      "isbn": null,
+      "categoria_id": 4
+    },
+    {
+      "id": 10,
+      "origen": "alumno",
+      "tipo": "fisico",
+      "titulo": "Ejercicios de bases de datos",
+      "descripcion": "Libro ficticio aportado por el alumnado.",
+      "curso_id": 1,
+      "asignatura": "General",
+      "edicion": "2026",
+      "isbn": null,
+      "categoria_id": 4
+    },
+    {
+      "id": 11,
+      "origen": "alumno",
+      "tipo": "fisico",
+      "titulo": "HTML y formularios",
+      "descripcion": "Libro ficticio aportado por el alumnado.",
+      "curso_id": 2,
+      "asignatura": "General",
+      "edicion": "2026",
+      "isbn": null,
+      "categoria_id": 4
+    },
+    {
+      "id": 12,
+      "origen": "alumno",
+      "tipo": "fisico",
+      "titulo": "Fundamentos de JavaScript",
+      "descripcion": "Libro ficticio aportado por el alumnado.",
+      "curso_id": 1,
+      "asignatura": "General",
+      "edicion": "2026",
+      "isbn": null,
+      "categoria_id": 4
+    },
+    {
+      "id": 13,
+      "origen": "alumno",
+      "tipo": "fisico",
+      "titulo": "Diseño web responsive",
+      "descripcion": "Libro ficticio aportado por el alumnado.",
+      "curso_id": 2,
+      "asignatura": "General",
+      "edicion": "2026",
+      "isbn": null,
+      "categoria_id": 4
+    },
+    {
+      "id": 14,
+      "origen": "centro",
+      "tipo": "digital",
+      "titulo": "Manual digital de SQL (T11)",
+      "descripcion": "Material digital de consulta para primero de DAW.",
+      "curso_id": 1,
+      "asignatura": "Bases de datos",
+      "edicion": "Edici¢n T11",
+      "isbn": null,
+      "categoria_id": 2
+    },
+    {
+      "id": 15,
+      "origen": "centro",
+      "tipo": "enlace",
+      "titulo": "Referencia JavaScript MDN (T11)",
+      "descripcion": "https://developer.mozilla.org/es/docs/Web/JavaScript",
+      "curso_id": 1,
+      "asignatura": "Desarrollo web",
+      "edicion": "Recurso web T11",
+      "isbn": null,
+      "categoria_id": 3
+    },
+    {
+      "id": 16,
+      "origen": "centro",
+      "tipo": "fisico",
+      "titulo": "Manual de SQL",
+      "descripcion": "Edicion revisada de ensayo T14",
+      "curso_id": 1,
+      "asignatura": "Bases de datos",
+      "edicion": "2027",
+      "isbn": null,
+      "categoria_id": 1
+    }
+  ],
+  "ejemplar": [
+    {
+      "id": 1,
+      "recurso_id": 1,
+      "codigo": "LIB-da25c491-d431-40a2-8456-161eb8bb37ef",
+      "conservacion": "Libro nuevo, muy poco uso",
+      "estado_servicio": "habilitado"
+    },
+    {
+      "id": 2,
+      "recurso_id": 2,
+      "codigo": "EJ-01",
+      "conservacion": "bueno",
+      "estado_servicio": "habilitado"
+    },
+    {
+      "id": 3,
+      "recurso_id": 3,
+      "codigo": "EJ-02",
+      "conservacion": "bueno",
+      "estado_servicio": "habilitado"
+    },
+    {
+      "id": 4,
+      "recurso_id": 4,
+      "codigo": "EJ-03",
+      "conservacion": "muy bueno",
+      "estado_servicio": "habilitado"
+    },
+    {
+      "id": 5,
+      "recurso_id": 5,
+      "codigo": "EJ-04",
+      "conservacion": "bueno",
+      "estado_servicio": "habilitado"
+    },
+    {
+      "id": 6,
+      "recurso_id": 6,
+      "codigo": "EJ-05",
+      "conservacion": "muy bueno",
+      "estado_servicio": "habilitado"
+    },
+    {
+      "id": 7,
+      "recurso_id": 6,
+      "codigo": "EJ-06",
+      "conservacion": "bueno",
+      "estado_servicio": "habilitado"
+    },
+    {
+      "id": 8,
+      "recurso_id": 8,
+      "codigo": "EJ-LA-01",
+      "conservacion": "bueno",
+      "estado_servicio": "habilitado"
+    },
+    {
+      "id": 9,
+      "recurso_id": 9,
+      "codigo": "EJ-LA-02",
+      "conservacion": "muy bueno",
+      "estado_servicio": "habilitado"
+    },
+    {
+      "id": 10,
+      "recurso_id": 10,
+      "codigo": "EJ-LA-03",
+      "conservacion": "bueno",
+      "estado_servicio": "habilitado"
+    },
+    {
+      "id": 11,
+      "recurso_id": 11,
+      "codigo": "EJ-LA-04",
+      "conservacion": "aceptable",
+      "estado_servicio": "habilitado"
+    },
+    {
+      "id": 12,
+      "recurso_id": 12,
+      "codigo": "EJ-LA-05",
+      "conservacion": "bueno",
+      "estado_servicio": "habilitado"
+    },
+    {
+      "id": 13,
+      "recurso_id": 13,
+      "codigo": "EJ-LA-06",
+      "conservacion": "muy bueno",
+      "estado_servicio": "habilitado"
+    },
+    {
+      "id": 26,
+      "recurso_id": 2,
+      "codigo": "CAL-T11-002",
+      "conservacion": "Buen estado. Ejemplar de pruebas T11",
+      "estado_servicio": "habilitado"
+    },
+    {
+      "id": 27,
+      "recurso_id": 2,
+      "codigo": "T14-CAL-001",
+      "conservacion": "Buen estado - ensayo T14",
+      "estado_servicio": "habilitado"
+    },
+    {
+      "id": 28,
+      "recurso_id": 2,
+      "codigo": "T14-CAL-002",
+      "conservacion": "Buen estado - ensayo T14",
+      "estado_servicio": "habilitado"
+    },
+    {
+      "id": 29,
+      "recurso_id": 16,
+      "codigo": "T14-SQL-2027-01",
+      "conservacion": "Nuevo - ensayo T14",
+      "estado_servicio": "habilitado"
+    }
+  ],
+  "anuncio": [
+    {
+      "id": 1,
+      "ejemplar_id": 1,
+      "modalidad": "cesion",
+      "estado_revision": "publicado",
+      "version": 3
+    },
+    {
+      "id": 2,
+      "ejemplar_id": 8,
+      "modalidad": "cesion",
+      "estado_revision": "publicado",
+      "version": 1
+    },
+    {
+      "id": 3,
+      "ejemplar_id": 9,
+      "modalidad": "prestamo",
+      "estado_revision": "publicado",
+      "version": 1
+    },
+    {
+      "id": 4,
+      "ejemplar_id": 10,
+      "modalidad": "intercambio",
+      "estado_revision": "publicado",
+      "version": 1
+    },
+    {
+      "id": 5,
+      "ejemplar_id": 11,
+      "modalidad": "intercambio",
+      "estado_revision": "publicado",
+      "version": 1
+    },
+    {
+      "id": 6,
+      "ejemplar_id": 12,
+      "modalidad": "prestamo",
+      "estado_revision": "publicado",
+      "version": 1
+    },
+    {
+      "id": 7,
+      "ejemplar_id": 13,
+      "modalidad": "cesion",
+      "estado_revision": "publicado",
+      "version": 1
+    }
+  ],
+  "documento": [
+    {
+      "id": 1,
+      "codigo": "DOC-DDBA8AC53BDE6FC6",
+      "titulo": "Guía de inicio del curso",
+      "procedencia": "Centro",
+      "curso_id": 1,
+      "estado_editorial": "publicado"
+    },
+    {
+      "id": 2,
+      "codigo": "DOC-B7B4DAB892486F26",
+      "titulo": "Listado de materiales",
+      "procedencia": "Centro",
+      "curso_id": 2,
+      "estado_editorial": "publicado"
+    },
+    {
+      "id": 3,
+      "codigo": "DOC-F5A9E51179A281B7",
+      "titulo": "Plantilla de solicitud de material",
+      "procedencia": "Centro",
+      "curso_id": null,
+      "estado_editorial": "publicado"
+    },
+    {
+      "id": 4,
+      "codigo": "DOC-E265D5F04992FF44",
+      "titulo": "Normas de uso de la biblioteca",
+      "procedencia": "Centro",
+      "curso_id": null,
+      "estado_editorial": "publicado"
+    },
+    {
+      "id": 5,
+      "codigo": "DOC-5496781E6AEFA5C6",
+      "titulo": "Guía de recursos digitales",
+      "procedencia": "Centro",
+      "curso_id": 2,
+      "estado_editorial": "publicado"
+    },
+    {
+      "id": 6,
+      "codigo": "DOC-4DA19B655E9124DD",
+      "titulo": "Apuntes de consulta SQL — material de ensayo",
+      "procedencia": "Centro",
+      "curso_id": null,
+      "estado_editorial": "publicado"
+    },
+    {
+      "id": 7,
+      "codigo": "DOC-982EEF97136953B7",
+      "titulo": "D10 T16 DEMO DAW1",
+      "procedencia": "Centro",
+      "curso_id": 1,
+      "estado_editorial": "retirado"
+    },
+    {
+      "id": 8,
+      "codigo": "DOC-AFD99C6F5F633BDE",
+      "titulo": "D11 T16 DEMO General",
+      "procedencia": "Centro",
+      "curso_id": null,
+      "estado_editorial": "publicado"
+    },
+    {
+      "id": 9,
+      "codigo": "DOC-6597A91B024750B5",
+      "titulo": "D12 T16 DEMO DAW2",
+      "procedencia": "Centro",
+      "curso_id": 2,
+      "estado_editorial": "publicado"
+    },
+    {
+      "id": 10,
+      "codigo": "DOC-56C0EC85CB6BD862",
+      "titulo": "D10 T17 DEMO DAW1",
+      "procedencia": "Centro",
+      "curso_id": 1,
+      "estado_editorial": "publicado"
+    },
+    {
+      "id": 11,
+      "codigo": "DOC-2F14931677D267DB",
+      "titulo": "D10 T19 DEMO DAW1",
+      "procedencia": "Centro",
+      "curso_id": 1,
+      "estado_editorial": "publicado"
+    }
+  ],
+  "documento_version": [
+    {
+      "id": 1,
+      "documento_id": 1,
+      "numero_version": 1,
+      "fecha": "2026-11-06",
+      "archivo_id": 1,
+      "actual": false,
+      "estado_version": "historica"
+    },
+    {
+      "id": 2,
+      "documento_id": 2,
+      "numero_version": 1,
+      "fecha": "2026-11-06",
+      "archivo_id": 2,
+      "actual": true,
+      "estado_version": "vigente"
+    },
+    {
+      "id": 3,
+      "documento_id": 3,
+      "numero_version": 1,
+      "fecha": "2026-11-06",
+      "archivo_id": 3,
+      "actual": true,
+      "estado_version": "vigente"
+    },
+    {
+      "id": 4,
+      "documento_id": 1,
+      "numero_version": 2,
+      "fecha": "2026-11-09",
+      "archivo_id": 4,
+      "actual": false,
+      "estado_version": "historica"
+    },
+    {
+      "id": 5,
+      "documento_id": 4,
+      "numero_version": 1,
+      "fecha": "2026-11-09",
+      "archivo_id": 5,
+      "actual": true,
+      "estado_version": "vigente"
+    },
+    {
+      "id": 6,
+      "documento_id": 5,
+      "numero_version": 1,
+      "fecha": "2026-11-09",
+      "archivo_id": 6,
+      "actual": true,
+      "estado_version": "vigente"
+    },
+    {
+      "id": 7,
+      "documento_id": 6,
+      "numero_version": 1,
+      "fecha": "2026-11-09",
+      "archivo_id": 7,
+      "actual": true,
+      "estado_version": "vigente"
+    },
+    {
+      "id": 8,
+      "documento_id": 1,
+      "numero_version": 3,
+      "fecha": "2026-11-09",
+      "archivo_id": 8,
+      "actual": true,
+      "estado_version": "vigente"
+    },
+    {
+      "id": 9,
+      "documento_id": 7,
+      "numero_version": 1,
+      "fecha": "2026-11-27",
+      "archivo_id": 9,
+      "actual": false,
+      "estado_version": "historica"
+    },
+    {
+      "id": 10,
+      "documento_id": 7,
+      "numero_version": 2,
+      "fecha": "2026-11-27",
+      "archivo_id": 10,
+      "actual": true,
+      "estado_version": "vigente"
+    },
+    {
+      "id": 11,
+      "documento_id": 8,
+      "numero_version": 1,
+      "fecha": "2026-11-27",
+      "archivo_id": 11,
+      "actual": true,
+      "estado_version": "vigente"
+    },
+    {
+      "id": 12,
+      "documento_id": 9,
+      "numero_version": 1,
+      "fecha": "2026-11-27",
+      "archivo_id": 12,
+      "actual": true,
+      "estado_version": "vigente"
+    },
+    {
+      "id": 13,
+      "documento_id": 10,
+      "numero_version": 1,
+      "fecha": "2026-12-02",
+      "archivo_id": 13,
+      "actual": false,
+      "estado_version": "historica"
+    },
+    {
+      "id": 14,
+      "documento_id": 10,
+      "numero_version": 2,
+      "fecha": "2026-12-02",
+      "archivo_id": 14,
+      "actual": true,
+      "estado_version": "vigente"
+    },
+    {
+      "id": 15,
+      "documento_id": 11,
+      "numero_version": 1,
+      "fecha": "2026-12-09",
+      "archivo_id": 15,
+      "actual": true,
+      "estado_version": "vigente"
+    },
+    {
+      "id": 16,
+      "documento_id": 11,
+      "numero_version": 2,
+      "fecha": "2026-12-09",
+      "archivo_id": 16,
+      "actual": false,
+      "estado_version": "borrador"
+    }
+  ],
+  "archivo": [
+    {
+      "id": 1,
+      "nombre": "687d0107-19d1-4479-8a7f-1f935c7813c2.pdf",
+      "tipo_mime": "application/pdf",
+      "ruta": "687d0107-19d1-4479-8a7f-1f935c7813c2.pdf",
+      "almacenamiento_privado": true,
+      "tamano_bytes": "72702",
+      "formato": "PDF",
+      "paginas": 2,
+      "ancho": null,
+      "alto": null,
+      "sha256": "253d727eb98536cce6c15b32b10b7940f7e00b7919c06c4e008ba0479801ddac",
+      "fuente": "documentos/DOC-001_Guia_inicio_curso_v1.pdf"
+    },
+    {
+      "id": 2,
+      "nombre": "141b9ba6-e438-4677-8d34-d3817e79a424.pdf",
+      "tipo_mime": "application/pdf",
+      "ruta": "141b9ba6-e438-4677-8d34-d3817e79a424.pdf",
+      "almacenamiento_privado": true,
+      "tamano_bytes": "30132",
+      "formato": "PDF",
+      "paginas": 2,
+      "ancho": null,
+      "alto": null,
+      "sha256": "4b4e76ef4332e100596967d6634aa5563e1f4eaf9c840b88369f169c54129932",
+      "fuente": "documentos/DOC-002_Listado_material_v1.pdf"
+    },
+    {
+      "id": 3,
+      "nombre": "f50095e2-5fd0-4d33-af56-c4c8442b5a40.pdf",
+      "tipo_mime": "application/pdf",
+      "ruta": "f50095e2-5fd0-4d33-af56-c4c8442b5a40.pdf",
+      "almacenamiento_privado": true,
+      "tamano_bytes": "29430",
+      "formato": "PDF",
+      "paginas": 2,
+      "ancho": null,
+      "alto": null,
+      "sha256": "81415af2deb1c60bf79937ba2d0dd27f815569203b1c0a2cb0053fe31eb3be6b",
+      "fuente": "documentos/DOC-003_Solicitud_material_v1.pdf"
+    },
+    {
+      "id": 4,
+      "nombre": "280ec579-223e-4474-84ba-2cdb2c3b448a.pdf",
+      "tipo_mime": "application/pdf",
+      "ruta": "280ec579-223e-4474-84ba-2cdb2c3b448a.pdf",
+      "almacenamiento_privado": true,
+      "tamano_bytes": "72702",
+      "formato": "PDF",
+      "paginas": 2,
+      "ancho": null,
+      "alto": null,
+      "sha256": "253d727eb98536cce6c15b32b10b7940f7e00b7919c06c4e008ba0479801ddac",
+      "fuente": "documentos/DOC-001_Guia_inicio_curso_v1.pdf"
+    },
+    {
+      "id": 5,
+      "nombre": "d31391bb-5930-459c-b530-df32a0ba1e45.pdf",
+      "tipo_mime": "application/pdf",
+      "ruta": "d31391bb-5930-459c-b530-df32a0ba1e45.pdf",
+      "almacenamiento_privado": true,
+      "tamano_bytes": "70994",
+      "formato": "PDF",
+      "paginas": 1,
+      "ancho": null,
+      "alto": null,
+      "sha256": "4217e7a260fab24e26362412e387b36660190d3d5b199b6c2d35f18070cb5190",
+      "fuente": "documentos/DOC-004_Normas_uso_biblioteca_v1.pdf"
+    },
+    {
+      "id": 6,
+      "nombre": "a2265a31-2bea-4f8f-bcd8-328039e13b0c.pdf",
+      "tipo_mime": "application/pdf",
+      "ruta": "a2265a31-2bea-4f8f-bcd8-328039e13b0c.pdf",
+      "almacenamiento_privado": true,
+      "tamano_bytes": "71485",
+      "formato": "PDF",
+      "paginas": 1,
+      "ancho": null,
+      "alto": null,
+      "sha256": "1ad9d4ac86a00436a0c08456d3dbf79c7ea0f396f582f918a8f1c4ea8040a75f",
+      "fuente": "documentos/DOC-005_Guia_recursos_digitales_v1.pdf"
+    },
+    {
+      "id": 7,
+      "nombre": "de67ce96-dbcb-4729-99c1-d2d7eeab0cb0.pdf",
+      "tipo_mime": "application/pdf",
+      "ruta": "de67ce96-dbcb-4729-99c1-d2d7eeab0cb0.pdf",
+      "almacenamiento_privado": true,
+      "tamano_bytes": "68757",
+      "formato": "PDF",
+      "paginas": 3,
+      "ancho": null,
+      "alto": null,
+      "sha256": "645b5887362ddb7bee4a3f0928d167fe3eb1053723c8fd51b4039918f008603f",
+      "fuente": "documentos/RD-01_Apuntes_consulta_SQL_v1.pdf"
+    },
+    {
+      "id": 8,
+      "nombre": "9e5e6547-0172-4725-82e1-13f1f0eb8485.pdf",
+      "tipo_mime": "application/pdf",
+      "ruta": "9e5e6547-0172-4725-82e1-13f1f0eb8485.pdf",
+      "almacenamiento_privado": true,
+      "tamano_bytes": "30408",
+      "formato": "PDF",
+      "paginas": 2,
+      "ancho": null,
+      "alto": null,
+      "sha256": "aa6531c63b0bb228cd8b25b797bb1384381ef582167d92e168e2187b24fcae49",
+      "fuente": "documentos/DOC-001_Guia_inicio_curso_v2.pdf"
+    },
+    {
+      "id": 9,
+      "nombre": "da5fd203-2630-4b98-80aa-55d902867018.pdf",
+      "tipo_mime": "application/pdf",
+      "ruta": "da5fd203-2630-4b98-80aa-55d902867018.pdf",
+      "almacenamiento_privado": true,
+      "tamano_bytes": "953",
+      "formato": "PDF",
+      "paginas": 1,
+      "ancho": null,
+      "alto": null,
+      "sha256": "030b36c84ae5aa0c9dfd2f090b5cc72ed8b9d00d446e188c2b1ed2e9fc2106bf",
+      "fuente": "documentos/fuentes-t20/D10-T16-DAW1-v1.pdf"
+    },
+    {
+      "id": 10,
+      "nombre": "4b82e2aa-bd6f-4860-a990-5b7e96f0c389.pdf",
+      "tipo_mime": "application/pdf",
+      "ruta": "4b82e2aa-bd6f-4860-a990-5b7e96f0c389.pdf",
+      "almacenamiento_privado": true,
+      "tamano_bytes": "951",
+      "formato": "PDF",
+      "paginas": 1,
+      "ancho": null,
+      "alto": null,
+      "sha256": "33318111dd2bd133c0b3859886fd4131b7ba7403818d6518522f8dd6eb7d0722",
+      "fuente": "documentos/fuentes-t20/D10-T16-DAW1-v2.pdf"
+    },
+    {
+      "id": 11,
+      "nombre": "911223c8-fd78-4347-aa70-a7398c52c9cb.pdf",
+      "tipo_mime": "application/pdf",
+      "ruta": "911223c8-fd78-4347-aa70-a7398c52c9cb.pdf",
+      "almacenamiento_privado": true,
+      "tamano_bytes": "956",
+      "formato": "PDF",
+      "paginas": 1,
+      "ancho": null,
+      "alto": null,
+      "sha256": "87fa42ce22e2fa777d69fececc7faacfcf1caf650fa2a709f921a0f088c68c90",
+      "fuente": "documentos/fuentes-t20/D11-T16-GENERAL-v1.pdf"
+    },
+    {
+      "id": 12,
+      "nombre": "8e857535-1c28-414b-aae3-2e2d4ad74ce8.pdf",
+      "tipo_mime": "application/pdf",
+      "ruta": "8e857535-1c28-414b-aae3-2e2d4ad74ce8.pdf",
+      "almacenamiento_privado": true,
+      "tamano_bytes": "953",
+      "formato": "PDF",
+      "paginas": 1,
+      "ancho": null,
+      "alto": null,
+      "sha256": "d483621e07aceb29a6916c0d89dc1c0484d0e3b52407a1c320cb866debd3e53d",
+      "fuente": "documentos/fuentes-t20/D12-T16-DAW2-v1.pdf"
+    },
+    {
+      "id": 13,
+      "nombre": "022ddcd8-45d0-415b-b651-77aa223a6262.pdf",
+      "tipo_mime": "application/pdf",
+      "ruta": "022ddcd8-45d0-415b-b651-77aa223a6262.pdf",
+      "almacenamiento_privado": true,
+      "tamano_bytes": "950",
+      "formato": "PDF",
+      "paginas": 1,
+      "ancho": null,
+      "alto": null,
+      "sha256": "8581edb3c3aa246e1a0dd51f7dfa0c6b035ee4af8015569085bd3469cb63ccf8",
+      "fuente": "documentos/fuentes-t20/D10-T17-DAW1-v1.pdf"
+    },
+    {
+      "id": 14,
+      "nombre": "757383f3-552c-440b-89e7-1d3bf51ed33a.pdf",
+      "tipo_mime": "application/pdf",
+      "ruta": "757383f3-552c-440b-89e7-1d3bf51ed33a.pdf",
+      "almacenamiento_privado": true,
+      "tamano_bytes": "949",
+      "formato": "PDF",
+      "paginas": 1,
+      "ancho": null,
+      "alto": null,
+      "sha256": "e5a3d974fbc91c9458aaecbad23a83ce166465426606ea7f5bd261fdcab230e7",
+      "fuente": "documentos/fuentes-t20/D10-T17-DAW1-v2.pdf"
+    },
+    {
+      "id": 15,
+      "nombre": "888cd4e6-276d-4bde-8d0d-45ac27c11437.pdf",
+      "tipo_mime": "application/pdf",
+      "ruta": "888cd4e6-276d-4bde-8d0d-45ac27c11437.pdf",
+      "almacenamiento_privado": true,
+      "tamano_bytes": "950",
+      "formato": "PDF",
+      "paginas": 1,
+      "ancho": null,
+      "alto": null,
+      "sha256": "9ae182c53ad25f794152c5c4a6604dcf467465c3a07b7a092682a2261da8df23",
+      "fuente": "documentos/fuentes-t20/D10-T19-DAW1-v1.pdf"
+    },
+    {
+      "id": 16,
+      "nombre": "2762353e-c103-4321-afd2-309b896a4111.pdf",
+      "tipo_mime": "application/pdf",
+      "ruta": "2762353e-c103-4321-afd2-309b896a4111.pdf",
+      "almacenamiento_privado": true,
+      "tamano_bytes": "950",
+      "formato": "PDF",
+      "paginas": 1,
+      "ancho": null,
+      "alto": null,
+      "sha256": "f1dd811cb35c976e182ff6ca23ba0a8f2bf4d54976447fd1dea827081c815ea9",
+      "fuente": "documentos/fuentes-t20/D10-T19-DAW1-v2.pdf"
+    }
+  ]
+}
