@@ -508,9 +508,15 @@ h2 { margin: 24px 0 12px; }
 .estado-badge--suspendido { color: #9b1c1c; background: #fdeaea; }
 .perfil-card-contenido {
   display: grid;
-  grid-template-columns: max-content 1fr max-content;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
   gap: 6px 16px;
   margin-top: .5rem;
+}
+/* Bloques que no son dato etiqueta/valor: ocupan la fila entera y no
+   ensanchan la primera columna del perfil. */
+#solicitar-cambio-curso {
+  grid-column: 1 / -1;
+  min-width: 0;
 }
 /* display:contents para que etiqueta y valor entren en la rejilla del bloque:
    así cada dato ocupa una fila y las etiquetas quedan alineadas en columna. */
@@ -1361,6 +1367,7 @@ input[type="checkbox"] {
 .perfil-manuales {
   width: 100%;
   grid-column: 1 / -1;
+  min-width: 0;
   box-sizing: border-box;
   margin-top: 12px;
   padding-top: 18px;
