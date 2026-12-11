@@ -456,6 +456,9 @@ h2 { margin: 24px 0 12px; }
   margin-top: 1rem;
 }
 
+/* Carga progresiva: una sola acción al pie de cada lista. */
+.ver-mas { margin-top: 1rem; }
+
 /* --- Tarjeta de perfil ---
     Tarjeta única que agrupa los datos del usuario visible en Mi espacio. */
 .perfil-card {

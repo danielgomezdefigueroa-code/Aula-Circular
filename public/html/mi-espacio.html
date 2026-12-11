@@ -117,7 +117,7 @@
         <section id="seccion-panel" class="seccion area" aria-labelledby="titulo-panel" hidden>
           <div class="panel-cabecera">
             <div>
-              <h2 id="titulo-panel">Resumen de Mi espacio</h2>
+              <h2 id="titulo-panel">Resumen</h2>
             </div>
             <button type="button" id="actualizar-panel" class="boton-sec">Actualizar resumen</button>
           </div>
@@ -234,11 +234,7 @@
           <button type="button" id="actualizar" class="boton-sec">Actualizar listado</button>
         </div>
         <ul id="anuncios" class="tarjeta-grid area-lista lista-anuncios" aria-labelledby="titulo-anuncios"></ul>
-        <div class="paginacion" hidden>
-          <button type="button" id="anterior" class="boton-sec" disabled>Anterior</button>
-          <span id="pagina" aria-live="polite"></span>
-          <button type="button" id="siguiente" class="boton-sec" disabled>Siguiente</button>
-        </div>
+        <button type="button" id="siguiente" class="boton-sec ver-mas" hidden>Ver más anuncios</button>
 
         <section id="detalle" class="seccion" aria-labelledby="titulo-historial" hidden>
           <h3 id="titulo-historial">Historial del anuncio</h3>
@@ -248,7 +244,7 @@
       <section id="seccion-operaciones" class="seccion area" aria-labelledby="titulo-operaciones" hidden>
         <div class="panel-cabecera">
           <div>
-            <h2 id="titulo-operaciones">Historial de Mi espacio</h2>
+            <h2 id="titulo-operaciones">Historial</h2>
           </div>
           <a class="boton-sec" href="#seccion-panel">Volver al resumen</a>
         </div>
@@ -260,7 +256,7 @@
         <h3>Operaciones</h3><ul id="mis-operaciones" class="lista-historial" aria-label="Historial de operaciones"></ul>
         <h3>Solicitudes enviadas</h3><ul id="mis-solicitudes" class="lista-historial" aria-label="Historial de solicitudes enviadas"></ul>
         <h3>Avisos recibidos</h3><ul id="mis-avisos" class="lista-historial" aria-label="Historial de avisos recibidos"></ul>
-        <div class="paginacion"><button id="historial-anterior" class="boton-sec" type="button">Anterior</button><span id="historial-pagina"></span><button id="historial-siguiente" class="boton-sec" type="button">Siguiente</button></div>
+        <button type="button" id="historial-siguiente" class="boton-sec ver-mas" hidden>Ver más historial</button>
       </section>
     </main>
 
