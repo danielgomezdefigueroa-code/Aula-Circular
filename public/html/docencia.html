@@ -43,8 +43,8 @@
       <section class="seccion area"><h2>Anuncios enviados a revisión</h2><p id="estado-revision" role="status"></p><ul id="cola-anuncios" class="tarjeta-grid"></ul><button type="button" id="revision-siguiente" class="boton-sec ver-mas" hidden>Ver más anuncios</button></section>
       <section class="seccion area" aria-labelledby="titulo-cola"><h2 id="titulo-cola">Cola de circulación</h2>
       <p>Consulta solicitudes y operaciones pendientes. Las acciones se confirman en la pantalla de su modalidad.</p>
-      <form id="filtros-cola" class="filtros-lab"><label>Modalidad <select name="modalidad"><option value="">Todas</option><option value="prestamo">Préstamos</option><option value="cesion">Cesiones</option><option value="intercambio">Intercambios</option></select></label>
-      <label>Estado <select name="estado"><option value="">Todos</option><option value="pendiente">Pendiente</option><option value="propuesta">Propuesta</option><option value="reservada">Reservada</option><option value="prestada">Prestada</option></select></label><button>Consultar</button></form>
+      <form id="filtros-cola" class="filtros-lab"><div><label for="cola-modalidad">Modalidad</label><select id="cola-modalidad" name="modalidad"><option value="">Todas</option><option value="prestamo">Préstamos</option><option value="cesion">Cesiones</option><option value="intercambio">Intercambios</option></select></div>
+      <div><label for="cola-estado">Estado</label><select id="cola-estado" name="estado"><option value="">Todos</option><option value="pendiente">Pendiente</option><option value="propuesta">Propuesta</option><option value="reservada">Reservada</option><option value="prestada">Prestada</option></select></div><button>Consultar</button></form>
       <p id="estado-cola" role="status"></p><ul id="cola-circulacion" class="tarjeta-grid"></ul><button type="button" id="cola-siguiente" class="boton-sec ver-mas" hidden>Ver más de la cola</button></section>
     </main>
 

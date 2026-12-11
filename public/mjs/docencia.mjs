@@ -41,9 +41,11 @@ async function cargarCursos() {
 
 function crearSelect(u) {
   const id = 'curso-' + u.id;
+  const campo = document.createElement('div');
+  campo.className = 'campo';
   const label = document.createElement('label');
   label.htmlFor = id;
-  label.textContent = 'Curso que confirmas: ';
+  label.textContent = 'Curso que confirmas';
   const select = document.createElement('select');
   select.id = id;
   for (const curso of cursos) {
@@ -53,8 +55,8 @@ function crearSelect(u) {
     if (curso.id === u.curso_solicitado_id) opcion.selected = true;
     select.append(opcion);
   }
-  label.append(select);
-  return { label, select };
+  campo.append(label, select);
+  return { label: campo, select };
 }
 
 async function cargar(acumular = false) {
