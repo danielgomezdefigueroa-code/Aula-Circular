@@ -27,7 +27,7 @@ async function cargarPerfil(identidad) {
     pedir('/cursos').then(res => comprobar(res, 'No se pudieron cargar los cursos.')),
     pedir('/mi-espacio/cambio-curso').then(res => comprobar(res, 'No se pudo consultar tu solicitud.'))
   ]);
-  select.replaceChildren(new Option('Selecciona el nuevo curso', ''));
+  select.replaceChildren(new Option('Elige un curso', ''));
   for (const curso of cursos.datos) {
     if (curso.id !== identidad.curso_confirmado_id) select.add(new Option(curso.nombre, curso.id));
   }
@@ -39,11 +39,16 @@ async function cargarPerfil(identidad) {
 }
 
 let pagina = 1;
-async function cargarGestion() {
+async function cargarGestion(acumular = false) {
+  const lista = gestion.querySelector('ul');
+  const siguiente = gestion.querySelector('#cambios-siguiente');
+  if (!acumular) {
+    pagina = 1;
+    lista.replaceChildren();
+  }
+  siguiente.hidden = true;
   const cuerpo = await comprobar(await pedir('/gestion/cambios-curso?' + new URLSearchParams({ pagina })),
     'No se pudieron cargar los cambios de curso.');
-  const lista = gestion.querySelector('ul');
-  lista.replaceChildren();
   for (const cambio of cuerpo.datos) {
     const tarjeta = document.createElement('li');
     tarjeta.className = 'tarjeta';
@@ -61,7 +66,6 @@ async function cargarGestion() {
         if (!confirm('¿Has comprobado el nuevo curso de ' + cambio.alias + '?')) return;
         await comprobar(await enviar('/gestion/cambios-curso/' + cambio.id + '/confirmar', {}),
           'No se pudo confirmar el cambio. Actualiza el listado y comprueba que sigue pendiente.');
-        pagina = 1;
         await cargarGestion();
         mensaje.textContent = 'Cambio confirmado para ' + cambio.alias + '.';
         mensaje.focus();
@@ -106,9 +110,9 @@ async function cargarGestion() {
     }
     lista.append(tarjeta);
   }
-  gestion.querySelector('#cambios-anterior').disabled = pagina === 1;
-  gestion.querySelector('#cambios-siguiente').disabled = !cuerpo.siguiente;
-  mensaje.textContent = cuerpo.datos.length ? 'Página ' + pagina : 'No hay solicitudes en esta página.';
+  pagina += 1;
+  siguiente.hidden = !cuerpo.siguiente;
+  mensaje.textContent = cuerpo.datos.length || acumular ? '' : 'No hay solicitudes pendientes.';
 }
 
 async function ejecutar(boton, accion) {
@@ -149,16 +153,14 @@ if (perfil) {
     });
   });
 } else {
-  for (const [selector, paso] of [['#cambios-anterior', -1], ['#cambios-siguiente', 1]]) {
-    const boton = gestion.querySelector(selector);
-    boton.addEventListener('click', () => {
-      pagina += paso;
-      cargarGestion().catch(error => {
-        pagina -= paso;
-        mensaje.textContent = error.message;
-      });
-    });
-  }
+  gestion.querySelector('#cambios-siguiente').addEventListener('click', async () => {
+    try {
+      await cargarGestion(true);
+    } catch (error) {
+      gestion.querySelector('#cambios-siguiente').hidden = false;
+      mensaje.textContent = error.message;
+    }
+  });
 }
 
 document.addEventListener('aula:sesion', evento => actualizar(evento.detail));

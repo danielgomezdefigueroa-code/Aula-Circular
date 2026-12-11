@@ -21,9 +21,7 @@ const guardar = document.querySelector('#guardar');
 const mensaje = document.querySelector('#mensaje');
 const lista = document.querySelector('#anuncios');
 const actualizar = document.querySelector('#actualizar');
-const anterior = document.querySelector('#anterior');
 const siguiente = document.querySelector('#siguiente');
-const paginaTexto = document.querySelector('#pagina');
 const detalle = document.querySelector('#detalle');
 const historial = document.querySelector('#historial');
 const seccionPanel = document.querySelector('#seccion-panel');
@@ -181,11 +179,12 @@ function limpiarPanel() {
   panelMensaje.textContent = '';
 }
 
-function textoResumen(total, pendientes, acciones, singular, plural) {
+function textoResumen(total, pendientes, acciones, singular, plural, mostrados = total) {
   if (!total) return 'Sin ' + plural + '.';
   const partes = [total + ' ' + (total === 1 ? singular : plural)];
   if (pendientes) partes.push(pendientes + (pendientes === 1 ? ' pendiente' : ' pendientes'));
   if (acciones) partes.push(acciones + (acciones === 1 ? ' requiere tu acción' : ' requieren tu acción'));
+  if (mostrados < total) partes.push('mostrando ' + mostrados);
   return partes.join(' · ');
 }
 
@@ -247,19 +246,19 @@ function renderPanel(cuerpo) {
 
   resumenesPanel.publicaciones.textContent = textoResumen(
     cuentaPublicaciones.total, cuentaPublicaciones.pendientes, cuentaPublicaciones.acciones,
-    'publicación', 'publicaciones'
+    'publicación', 'publicaciones', publicaciones.length
   );
   resumenesPanel.solicitudes.textContent = textoResumen(
     cuentaSolicitudes.total, cuentaSolicitudes.pendientes, cuentaSolicitudes.acciones,
-    'solicitud', 'solicitudes'
+    'solicitud', 'solicitudes', solicitudes.length
   );
   resumenesPanel.prestamos.textContent = textoResumen(
     cuentaPrestamos.total, cuentaPrestamos.pendientes, cuentaPrestamos.acciones,
-    'operación', 'operaciones'
+    'operación', 'operaciones', prestamos.length
   );
   resumenesPanel.avisos.textContent = textoResumen(
     cuentaAvisos.total, cuentaAvisos.pendientes, cuentaAvisos.acciones,
-    'aviso', 'avisos'
+    'aviso', 'avisos', avisos.length
   );
 
   listasPanel.publicaciones.replaceChildren();
@@ -494,9 +493,7 @@ function limpiarLista() {
   historial.replaceChildren();
   detalle.hidden = true;
   pagina = 1;
-  paginaTexto.textContent = '';
-  anterior.disabled = true;
-  siguiente.disabled = true;
+  siguiente.hidden = true;
 }
 
 function nuevo() {
@@ -621,21 +618,22 @@ async function refrescarIdentidad() {
   return identidad;
 }
 
-async function cargar() {
+async function cargar(acumular = false) {
   if (!identidad || !puedeGestionarAnuncios(identidad) || cargando) return;
   cargando = true;
-  anterior.disabled = true;
-  siguiente.disabled = true;
+  siguiente.hidden = true;
+  if (!acumular) {
+    pagina = 1;
+    lista.replaceChildren();
+    detalle.hidden = true;
+    historial.replaceChildren();
+  }
   try {
     const respuesta = await pedir('/mi-espacio?' + new URLSearchParams({ pagina, limite: 20 }));
     const cuerpo = await leerRespuesta(respuesta);
     const datos = Array.isArray(cuerpo.datos) ? cuerpo.datos : [];
-    lista.replaceChildren();
-    detalle.hidden = true;
-    historial.replaceChildren();
-    paginaTexto.textContent = 'Página ' + pagina;
-    anterior.disabled = pagina === 1;
-    siguiente.disabled = datos.length < 20;
+    pagina += 1;
+    siguiente.hidden = datos.length < 20;
     mostrar('');
 
     for (const anuncio of datos) {
@@ -799,21 +797,11 @@ actualizarPanel.addEventListener('click', async () => {
   }
 });
 
-anterior.addEventListener('click', async () => {
-  if (pagina === 1) return;
-  pagina -= 1;
-  try {
-    await cargar();
-  } catch (error) {
-    mostrar(error.message, true);
-  }
-});
-
 siguiente.addEventListener('click', async () => {
-  pagina += 1;
   try {
-    await cargar();
+    await cargar(true);
   } catch (error) {
+    siguiente.hidden = false;
     mostrar(error.message, true);
   }
 });

@@ -6,9 +6,7 @@ import { listo, pedir, enviar, leerJson } from './shell.mjs';
 
 const mensaje = document.querySelector('#mensaje');
 const lista = document.querySelector('#cuentas');
-const anterior = document.querySelector('#anterior');
-const siguiente = document.querySelector('#siguiente');
-const paginaTexto = document.querySelector('#pagina');
+const siguiente = document.querySelector('#cuentas-siguiente');
 
 let pagina = 1;
 let cursos = [];
@@ -43,9 +41,11 @@ async function cargarCursos() {
 
 function crearSelect(u) {
   const id = 'curso-' + u.id;
+  const campo = document.createElement('div');
+  campo.className = 'campo';
   const label = document.createElement('label');
   label.htmlFor = id;
-  label.textContent = 'Curso que confirmas: ';
+  label.textContent = 'Curso que confirmas';
   const select = document.createElement('select');
   select.id = id;
   for (const curso of cursos) {
@@ -55,25 +55,26 @@ function crearSelect(u) {
     if (curso.id === u.curso_solicitado_id) opcion.selected = true;
     select.append(opcion);
   }
-  label.append(select);
-  return { label, select };
+  campo.append(label, select);
+  return { label: campo, select };
 }
 
-async function cargar() {
-  anterior.disabled = true;
-  siguiente.disabled = true;
-  lista.replaceChildren();
+async function cargar(acumular = false) {
+  if (!acumular) {
+    pagina = 1;
+    lista.replaceChildren();
+  }
+  siguiente.hidden = true;
   const respuesta = await pedir('/gestion/usuarios?' + new URLSearchParams({ pagina, limite: 20 }));
   const cuerpo = await leerJson(respuesta);
   if (!respuesta.ok) throw new Error(textoError(respuesta, cuerpo));
 
   const datos = Array.isArray(cuerpo?.datos) ? cuerpo.datos : [];
-  paginaTexto.textContent = 'Página ' + pagina;
-  anterior.disabled = pagina === 1;
-  siguiente.disabled = datos.length < 20;
-  mostrar(datos.length
+  pagina += 1;
+  siguiente.hidden = datos.length < 20;
+  mostrar(datos.length || acumular
     ? 'Selecciona el curso y confirma cada cuenta revisada.'
-    : 'No hay cuentas pendientes en esta página.');
+    : 'No hay cuentas pendientes.');
 
   for (const u of datos) {
     const tarjeta = document.createElement('li');
@@ -111,21 +112,11 @@ async function cargar() {
   }
 }
 
-anterior.addEventListener('click', async () => {
-  if (pagina === 1) return;
-  pagina -= 1;
-  try {
-    await cargar();
-  } catch (error) {
-    mostrar(error.message, true);
-  }
-});
-
 siguiente.addEventListener('click', async () => {
-  pagina += 1;
   try {
-    await cargar();
+    await cargar(true);
   } catch (error) {
+    siguiente.hidden = false;
     mostrar(error.message, true);
   }
 });
@@ -134,9 +125,7 @@ document.addEventListener('aula:sesion', async (evento) => {
   identidad = evento.detail;
   if (!esDocenteActivo(identidad)) {
     lista.replaceChildren();
-    paginaTexto.textContent = '';
-    anterior.disabled = true;
-    siguiente.disabled = true;
+    siguiente.hidden = true;
     mostrar('Necesitas una cuenta docente activa para validar cuentas.');
     return;
   }
@@ -144,6 +133,7 @@ document.addEventListener('aula:sesion', async (evento) => {
     if (!cursos.length) await cargarCursos();
     await cargar();
   } catch (error) {
+    siguiente.hidden = true;
     mostrar(error.message, true);
   }
 });
@@ -153,11 +143,13 @@ try {
   if (!identidad) {
     // El shell ya ha enviado a login.html.
   } else if (!esDocenteActivo(identidad)) {
+    siguiente.hidden = true;
     mostrar('Necesitas una cuenta docente activa para validar cuentas.');
   } else {
     await cargarCursos();
     await cargar();
   }
 } catch (error) {
+  siguiente.hidden = true;
   mostrar(error.message, true);
 }

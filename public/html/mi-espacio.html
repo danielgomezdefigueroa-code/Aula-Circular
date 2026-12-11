@@ -117,7 +117,7 @@
         <section id="seccion-panel" class="seccion area" aria-labelledby="titulo-panel" hidden>
           <div class="panel-cabecera">
             <div>
-              <h2 id="titulo-panel">Resumen de Mi espacio</h2>
+              <h2 id="titulo-panel">Resumen</h2>
             </div>
             <button type="button" id="actualizar-panel" class="boton-sec">Actualizar resumen</button>
           </div>
@@ -135,21 +135,21 @@
               <h3 id="titulo-solicitudes-panel">Solicitudes</h3>
               <p id="resumen-solicitudes" class="panel-resumen"></p>
               <ul id="lista-solicitudes" class="lista-panel" aria-label="Mis solicitudes"></ul>
-              <p class="panel-enlace"><a href="cesiones.html">Ver solicitudes completas</a></p>
+              <p class="panel-enlace"><a href="#seccion-operaciones">Ver todo en el historial</a></p>
             </section>
 
             <section class="panel-seccion" aria-labelledby="titulo-prestamos-panel">
               <h3 id="titulo-prestamos-panel">Préstamos e intercambios</h3>
               <p id="resumen-prestamos" class="panel-resumen"></p>
               <ul id="lista-prestamos" class="lista-panel" aria-label="Mis préstamos e intercambios"></ul>
-              <p class="panel-enlace"><a href="cesiones.html">Ver operaciones completas</a> · <a href="intercambios.html">Ver intercambios</a></p>
+              <p class="panel-enlace"><a href="#seccion-operaciones">Ver todo en el historial</a> · <a href="intercambios.html">Ver intercambios</a></p>
             </section>
 
             <section class="panel-seccion" aria-labelledby="titulo-avisos-panel">
               <h3 id="titulo-avisos-panel">Avisos</h3>
               <p id="resumen-avisos" class="panel-resumen"></p>
               <ul id="lista-avisos" class="lista-panel" aria-label="Mis avisos"></ul>
-              <p class="panel-enlace"><a href="cesiones.html">Ver historial</a></p>
+              <p class="panel-enlace"><a href="#seccion-operaciones">Ver todo en el historial</a></p>
             </section>
           </div>
         </section>
@@ -234,11 +234,7 @@
           <button type="button" id="actualizar" class="boton-sec">Actualizar listado</button>
         </div>
         <ul id="anuncios" class="tarjeta-grid area-lista lista-anuncios" aria-labelledby="titulo-anuncios"></ul>
-        <div class="paginacion" hidden>
-          <button type="button" id="anterior" class="boton-sec" disabled>Anterior</button>
-          <span id="pagina" aria-live="polite"></span>
-          <button type="button" id="siguiente" class="boton-sec" disabled>Siguiente</button>
-        </div>
+        <button type="button" id="siguiente" class="boton-sec ver-mas" hidden>Ver más anuncios</button>
 
         <section id="detalle" class="seccion" aria-labelledby="titulo-historial" hidden>
           <h3 id="titulo-historial">Historial del anuncio</h3>
@@ -246,16 +242,21 @@
         </section>
       </section>
       <section id="seccion-operaciones" class="seccion area" aria-labelledby="titulo-operaciones" hidden>
-        <h2 id="titulo-operaciones">Mis solicitudes y operaciones</h2>
+        <div class="panel-cabecera">
+          <div>
+            <h2 id="titulo-operaciones">Historial</h2>
+          </div>
+          <a class="boton-sec" href="#seccion-panel">Volver al resumen</a>
+        </div>
         <p>Los estados y fechas reflejan el historial guardado. Leer un aviso no modifica una operación.</p>
         <label for="filtro-operacion">Tipo de operación</label>
         <select id="filtro-operacion"><option value="">Todas</option><option value="cesion">Cesiones</option><option value="prestamo">Préstamos</option><option value="intercambio">Intercambios</option></select>
         <button id="actualizar-operaciones" type="button" class="boton-sec">Actualizar historial</button>
         <p id="estado-historial" role="status" aria-live="polite"></p>
-        <h3>Operaciones</h3><ul id="mis-operaciones" class="lista-historial"></ul>
-        <h3>Solicitudes</h3><ul id="mis-solicitudes" class="lista-historial"></ul>
-        <h3>Mis avisos</h3><ul id="mis-avisos" class="lista-historial"></ul>
-        <div class="paginacion"><button id="historial-anterior" class="boton-sec" type="button">Anterior</button><span id="historial-pagina"></span><button id="historial-siguiente" class="boton-sec" type="button">Siguiente</button></div>
+        <h3>Operaciones</h3><ul id="mis-operaciones" class="lista-historial" aria-label="Historial de operaciones"></ul>
+        <h3>Solicitudes enviadas</h3><ul id="mis-solicitudes" class="lista-historial" aria-label="Historial de solicitudes enviadas"></ul>
+        <h3>Avisos recibidos</h3><ul id="mis-avisos" class="lista-historial" aria-label="Historial de avisos recibidos"></ul>
+        <button type="button" id="historial-siguiente" class="boton-sec ver-mas" hidden>Ver más historial</button>
       </section>
     </main>
 

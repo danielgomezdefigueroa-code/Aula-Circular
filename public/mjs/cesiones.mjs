@@ -13,7 +13,7 @@ async function cargar(){
  for(const s of solicitudes){const li=fila('solicitudes',`Solicitud #${s.id} · ${s.titulo} · ${s.estado}`);if(s.estado==='pendiente'){if(docente){const m=motivo(li,'Motivo de asignación, breve y sin datos sensibles');boton(li,'Asignar cesión',()=>api(`/gestion/solicitudes/${s.id}/asignar`,{motivo:m.value}));}else boton(li,'Cancelar solicitud',()=>api(`/solicitudes/${s.id}/cancelar`,{}));}}
  const ops=(await api('/operaciones'+q)).datos;
  for(const o of ops){const li=fila('operaciones',textoOperacion(o));if(docente&&o.estado==='reservada'){boton(li,'Confirmar entrega definitiva',async()=>{if(!confirm('¿Confirmas que se ha entregado el ejemplar definitivamente?'))return;await api(`/gestion/operaciones/${o.id}/entregar`,{});});const m=motivo(li,'Motivo de cancelación antes de entrega');boton(li,'Cancelar reserva',()=>api(`/gestion/operaciones/${o.id}/cancelar`,{motivo:m.value}));}}
- for(const a of (await api('/avisos'+q)).datos)fila('avisos',a.mensaje);
+ const avisos=(await api('/avisos'+q)).datos;if(avisos.length)for(const a of avisos)fila('avisos',a.mensaje);else fila('avisos','No tienes avisos.');
  document.querySelector('#pagina').textContent='Página '+pagina;document.querySelector('#anterior').disabled=pagina===1;mensaje.textContent='Datos actualizados. Las solicitudes expresan interés; solo el docente reserva.';
 }
 for(const [id,cambio] of [['anterior',-1],['siguiente',1]])document.querySelector('#'+id).onclick=()=>{pagina+=cambio;cargar().catch(e=>mensaje.textContent=e.message);};

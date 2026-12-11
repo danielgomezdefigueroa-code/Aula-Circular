@@ -111,21 +111,15 @@ function tipoTexto(recurso) {
 }
 
 export function normalizarLibro(anuncio) {
-  const detalle = [
-    anuncio.asignatura,
-    anuncio.edicion,
-    'Conservación: ' + (anuncio.conservacion ?? 'sin indicar'),
-    anuncio.isbn ? 'ISBN: ' + anuncio.isbn : '',
-    anuncio.detalle ?? anuncio.descripcion ?? ''
-  ].filter(Boolean).join(' · ');
-
   return {
     ...anuncio,
     seccion: 'libros',
     tipo: 'fisico',
     estado: 'publicado',
     procedencia: anuncio.procedencia ?? 'Estudiantil',
-    detalle
+    // La tarjeta ya pinta asignatura, edición, ISBN y conservación en «metadatos»:
+    // repetirlos aquí duplicaba la misma línea en cada anuncio.
+    detalle: anuncio.detalle ?? anuncio.descripcion ?? ''
   };
 }
 
